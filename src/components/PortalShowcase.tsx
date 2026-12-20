@@ -1,12 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { PORTAL_TABS, buildWhatsAppUrl } from "@/data/auditafacil";
 import { assetPath } from "@/lib/asset";
 
 export function PortalShowcase() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "center center"],
+  });
+
+  // Apple-style subtle 3D scroll unfold for the iMac display
+  const imacRotateX = useTransform(scrollYProgress, [0, 1], [11, 0]);
+  const imacScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const imacY = useTransform(scrollYProgress, [0, 1], [28, 0]);
 
   const activeTab = PORTAL_TABS[activeIdx];
 
@@ -46,85 +63,116 @@ export function PortalShowcase() {
 
   return (
     <>
-      <div className="showcase">
+      <div className="showcase" ref={stageRef}>
         <div
           className="tabs showcase__tabs"
           role="tablist"
           aria-label="Telas do portal"
         >
-          {PORTAL_TABS.map((tab, idx) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              id={tab.tabId}
-              aria-controls={tab.panelId}
-              aria-selected={idx === activeIdx}
-              tabIndex={idx === activeIdx ? 0 : -1}
-              onClick={() => setActiveIdx(idx)}
-              onKeyDown={(e) => handleTabKeyDown(e, idx)}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {PORTAL_TABS.map((tab, idx) => {
+            const isSelected = idx === activeIdx;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={tab.tabId}
+                aria-controls={tab.panelId}
+                aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setActiveIdx(idx)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="portal-tab-pill"
+                    className="tab-pill-bg"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  />
+                )}
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
-        <figure className="imac">
-          <div className="imac__display">
-            <div
-              className="imac__glass"
-              onClick={() => setZoomOpen(true)}
-              role="button"
-              tabIndex={0}
-              aria-label={`Ampliar tela ${activeTab.label} do portal`}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setZoomOpen(true);
-                }
-              }}
-            >
-              {PORTAL_TABS.map((tab, idx) => (
-                <div
-                  key={tab.id}
-                  role="tabpanel"
-                  id={tab.panelId}
-                  aria-labelledby={tab.tabId}
-                  hidden={idx !== activeIdx}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={assetPath(tab.image)}
-                    alt={tab.alt}
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ))}
-              <button
-                type="button"
-                className="imac__zoom-pill"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setZoomOpen(true);
+        <div className="imac-stage">
+          <motion.figure
+            className="imac"
+            style={{
+              rotateX: imacRotateX,
+              scale: imacScale,
+              y: imacY,
+            }}
+          >
+            <div className="imac__display">
+              <div
+                className="imac__glass"
+                onClick={() => setZoomOpen(true)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Ampliar tela ${activeTab.label} do portal`}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setZoomOpen(true);
+                  }
                 }}
               >
-                ⤢ Ampliar tela
-              </button>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeTab.id}
+                    role="tabpanel"
+                    id={activeTab.panelId}
+                    aria-labelledby={activeTab.tabId}
+                    initial={{ opacity: 0, scale: 1.015 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.99 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={assetPath(activeTab.image)}
+                      alt={activeTab.alt}
+                      width={1440}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <motion.button
+                  type="button"
+                  className="imac__zoom-pill"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setZoomOpen(true);
+                  }}
+                >
+                  ⤢ Ampliar tela
+                </motion.button>
+              </div>
+              <div className="imac__chin" aria-hidden="true" />
             </div>
-            <div className="imac__chin" aria-hidden="true" />
-          </div>
-          <div className="imac__stand" aria-hidden="true" />
-          <div className="imac__foot" aria-hidden="true" />
-          <figcaption>
-            <b>{activeTab.captionTitle}</b> {activeTab.captionText}
-          </figcaption>
-        </figure>
+            <div className="imac__stand" aria-hidden="true" />
+            <div className="imac__foot" aria-hidden="true" />
+            <figcaption>
+              <b>{activeTab.captionTitle}</b> {activeTab.captionText}
+            </figcaption>
+          </motion.figure>
+        </div>
 
         {/* Barra mid-funnel discreta para converter quem acabou de ver o portal */}
-        <div className="mid-cta">
+        <motion.div
+          className="mid-cta"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="mid-cta__txt">
             <b>Quer ver esse painel com os checklists do seu segmento?</b>
             <span>
@@ -146,73 +194,85 @@ export function PortalShowcase() {
               ou falar no WhatsApp
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {zoomOpen && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Visualização ampliada: ${activeTab.label}`}
-          onClick={() => setZoomOpen(false)}
-        >
-          <div
-            className="lightbox__inner"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {zoomOpen && (
+          <motion.div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Visualização ampliada: ${activeTab.label}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setZoomOpen(false)}
           >
-            <div className="lightbox__head">
-              <div
-                className="lightbox__tabs"
-                role="tablist"
-                aria-label="Alternar tela ampliada"
-              >
-                {PORTAL_TABS.map((tab, idx) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === activeIdx}
-                    onClick={() => setActiveIdx(idx)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+            <motion.div
+              className="lightbox__inner"
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="lightbox__head">
+                <div
+                  className="lightbox__tabs"
+                  role="tablist"
+                  aria-label="Alternar tela ampliada"
+                >
+                  {PORTAL_TABS.map((tab, idx) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeIdx}
+                      onClick={() => setActiveIdx(idx)}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="lightbox__close"
+                  aria-label="Fechar visualização ampliada"
+                  onClick={() => setZoomOpen(false)}
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                className="lightbox__close"
-                aria-label="Fechar visualização ampliada"
-                onClick={() => setZoomOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="lightbox__img-wrap">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetPath(activeTab.image)}
-                alt={activeTab.alt}
-                width={1440}
-                height={900}
-              />
-            </div>
-            <div className="lightbox__foot">
-              <span>
-                <b style={{ color: "var(--ink)" }}>{activeTab.captionTitle}</b>{" "}
-                {activeTab.captionText}
-              </span>
-              <a
-                className="btn btn--blue btn--sm"
-                href="#demo"
-                onClick={() => setZoomOpen(false)}
-              >
-                Ver na minha operação
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="lightbox__img-wrap">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetPath(activeTab.image)}
+                  alt={activeTab.alt}
+                  width={1440}
+                  height={900}
+                />
+              </div>
+              <div className="lightbox__foot">
+                <span>
+                  <b style={{ color: "var(--ink)" }}>
+                    {activeTab.captionTitle}
+                  </b>{" "}
+                  {activeTab.captionText}
+                </span>
+                <a
+                  className="btn btn--blue btn--sm"
+                  href="#demo"
+                  onClick={() => setZoomOpen(false)}
+                >
+                  Ver na minha operação
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

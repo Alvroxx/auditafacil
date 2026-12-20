@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { PRICING_TIERS, buildWhatsAppUrl } from "@/data/auditafacil";
 
 interface RoiPlanosSectionProps {
@@ -24,7 +25,6 @@ export function RoiPlanosSection({
   const [checklistsPerDay, setChecklistsPerDay] = useState(2);
 
   const monthlyAudits = stores * checklistsPerDay * 30;
-  // Estimativa conservadora: ~15 min por auditoria economizados entre papel, digitação, cobrança em grupo e consolidação
   const hoursSavedMonth = Math.round((monthlyAudits * 15) / 60);
 
   const recommendedTier =
@@ -40,17 +40,31 @@ export function RoiPlanosSection({
   return (
     <section className="sec" id="planos">
       <div className="wrap">
-        <h2 className="sec__title">
-          Todos os recursos, em qualquer tamanho de rede
-        </h2>
-        <p className="sec__lead">
-          Você contrata pelo número de lojas. Recursos e usuários são os mesmos
-          em todas as faixas, sem módulo cobrado à parte. Planos mensal,
-          semestral ou anual.
-        </p>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <h2 className="sec__title">
+            Todos os recursos, em qualquer tamanho de rede
+          </h2>
+          <p className="sec__lead">
+            Você contrata pelo número de lojas. Recursos e usuários são os
+            mesmos em todas as faixas, sem módulo cobrado à parte. Planos
+            mensal, semestral ou anual.
+          </p>
+        </motion.div>
 
-        {/* Simulador enxuto de escala operacional (100% tokens originais) */}
-        <div className="roi-box" aria-label="Simulador de escala operacional">
+        {/* Simulador enxuto de escala operacional */}
+        <motion.div
+          className="roi-box"
+          aria-label="Simulador de escala operacional"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+        >
           <div className="roi-box__head">
             <h3>Simule o ganho na sua operação</h3>
             <span>
@@ -99,12 +113,26 @@ export function RoiPlanosSection({
             <div className="roi-results">
               <div className="roi-stat">
                 <small>Auditorias padronizadas / mês</small>
-                <b>{monthlyAudits.toLocaleString("pt-BR")}</b>
+                <motion.b
+                  key={monthlyAudits}
+                  initial={{ opacity: 0.6, y: -3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {monthlyAudits.toLocaleString("pt-BR")}
+                </motion.b>
                 <span>com foto, GPS e histórico imutável</span>
               </div>
               <div className="roi-stat">
                 <small>Tempo de gestão poupado / mês</small>
-                <b>~{hoursSavedMonth.toLocaleString("pt-BR")} h</b>
+                <motion.b
+                  key={hoursSavedMonth}
+                  initial={{ opacity: 0.6, y: -3 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  ~{hoursSavedMonth.toLocaleString("pt-BR")} h
+                </motion.b>
                 <span>sem consolidar planilhas nem cobrar em grupos</span>
               </div>
               <div className="roi-foot">
@@ -112,39 +140,57 @@ export function RoiPlanosSection({
                   Faixa indicada: <b>{recommendedTier.title}</b> · usuários
                   ilimitados inclusos
                 </p>
-                <button
+                <motion.button
                   type="button"
                   className="btn btn--blue btn--sm"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={handleRoiCta}
                 >
                   Receber proposta para {stores}{" "}
                   {stores === 1 ? "loja" : "lojas"} →
-                </button>
+                </motion.button>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Três faixas originais preservadas, agora acionáveis e conectadas ao formulário */}
+        {/* Três faixas originais conectadas ao slider e ao formulário */}
         <div className="tiers">
-          {PRICING_TIERS.map((tier) => {
+          {PRICING_TIERS.map((tier, idx) => {
             const isRecommended = tier.id === recommendedTier.id;
             return (
-              <article
+              <motion.article
                 key={tier.id}
+                layout
                 className={`tier${isRecommended ? " tier--active" : ""}`}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.42, delay: idx * 0.08 }}
               >
                 <div className="tier__top">
                   <h3>{tier.title}</h3>
                   {isRecommended && (
-                    <span className="tier__badge">Para o seu porte</span>
+                    <motion.span
+                      layoutId="tier-badge"
+                      className="tier__badge"
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 26,
+                      }}
+                    >
+                      Para o seu porte
+                    </motion.span>
                   )}
                 </div>
                 <p>{tier.description}</p>
                 <div className="tier__foot">
                   <p className="tier__price">Sob consulta</p>
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.97 }}
                     className={`btn tier__cta ${
                       isRecommended ? "btn--blue" : "btn--line"
                     }`}
@@ -153,14 +199,20 @@ export function RoiPlanosSection({
                     }
                   >
                     {tier.ctaLabel} →
-                  </button>
+                  </motion.button>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
 
-        <div className="matrix">
+        <motion.div
+          className="matrix"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+        >
           <h3 className="matrix__title">Incluído em todas as faixas</h3>
           <div className="matrix__cols">
             <div>
@@ -207,7 +259,7 @@ export function RoiPlanosSection({
               Solicitar demonstração
             </a>
           </div>
-        </div>
+        </motion.div>
 
         <aside className="resell" aria-labelledby="resellT">
           <div>

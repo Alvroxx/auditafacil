@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ADMIN_LOGIN_URL,
   FAQ_ITEMS,
@@ -9,9 +10,12 @@ import {
   buildWhatsAppUrl,
 } from "@/data/auditafacil";
 import { assetPath } from "@/lib/asset";
+import { AudyGuide } from "./AudyGuide";
+import { AudyShowcaseSection } from "./AudyShowcaseSection";
 import { AudyWidget } from "./AudyWidget";
 import { BentoRecursos } from "./BentoRecursos";
-import { HeroPhoneDemo } from "./HeroPhoneDemo";
+import { HeroPhoneDemo, type DemoTelemetryEvent } from "./HeroPhoneDemo";
+import { CountUpStat, ScrollProgressRibbon } from "./MotionPrimitives";
 import { PortalShowcase } from "./PortalShowcase";
 import { RoiPlanosSection } from "./RoiPlanosSection";
 
@@ -122,6 +126,44 @@ const NAV_SECTIONS = [
   { id: "faq", label: "Perguntas" },
 ] as const;
 
+const ALL_TRACKED_SECTIONS = [
+  "topo",
+  "problema",
+  "como-funciona",
+  "recursos",
+  "audy",
+  "para-quem",
+  "seguranca",
+  "planos",
+  "faq",
+  "demo",
+] as const;
+
+const PAIN_ITEMS = [
+  {
+    title: "Checklist no papel ou na planilha",
+    problem: "Folhas que somem e planilhas que ninguém consolida.",
+    fix: "Com o AuditaFácil: checklist no celular e relatório pronto ao salvar.",
+  },
+  {
+    title: "Fotos soltas no grupo do WhatsApp",
+    problem:
+      "Informação perdida no meio da conversa; ninguém sabe o que ficou para trás.",
+    fix: "Com o AuditaFácil: cada foto fica na auditoria, e o alerta crítico chega ao gerente certo.",
+  },
+  {
+    title: "A “auditoria de gaveta”",
+    problem: "Checklist marcado sem ninguém ter passado na loja.",
+    fix: "Com o AuditaFácil: o GPS confere se a auditoria foi feita dentro da loja.",
+  },
+  {
+    title: "Medo da fiscalização",
+    problem:
+      "Produto vencido, temperatura fora do limite, padrão diferente em cada unidade.",
+    fix: "Com o AuditaFácil: histórico imutável, com fotos, pronto para a Vigilância.",
+  },
+];
+
 interface FormState {
   name: string;
   email: string;
@@ -143,9 +185,11 @@ interface FormErrors {
 
 export function AuditaFacilLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState<string>("");
+  const [activeSection, setActiveSection] = useState<string>("topo");
   const [roleTabIdx, setRoleTabIdx] = useState(0);
   const [audyOpen, setAudyOpen] = useState(false);
+  const [demoEvent, setDemoEvent] = useState<DemoTelemetryEvent | null>(null);
+  const [phoneExampleTrigger, setPhoneExampleTrigger] = useState(0);
 
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -173,10 +217,9 @@ export function AuditaFacilLanding() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const ids = NAV_SECTIONS.map((s) => s.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    const elements = ALL_TRACKED_SECTIONS.map((id) =>
+      document.getElementById(id)
+    ).filter((el): el is HTMLElement => Boolean(el));
     if (!elements.length || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
@@ -185,15 +228,19 @@ export function AuditaFacilLanding() {
           .filter((en) => en.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible[0]?.target.id) {
-          setActiveNav(visible[0].target.id);
+          setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35] }
+      { rootMargin: "-22% 0px -50% 0px", threshold: [0.1, 0.3, 0.55] }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  const activeNav = NAV_SECTIONS.some((s) => s.id === activeSection)
+    ? activeSection
+    : "";
 
   const scrollToDemoAndFocus = () => {
     setSubmitted(false);
@@ -240,7 +287,6 @@ export function AuditaFacilLanding() {
         : "Informe o WhatsApp com DDD.";
     }
     if (field === "cnpj") {
-      // Melhoria CRO: CNPJ opcional para reduzir abandono no celular, mas validado se preenchido
       if (!next.cnpj.trim()) return undefined;
       return isCnpjValid(next.cnpj)
         ? undefined
@@ -332,13 +378,17 @@ export function AuditaFacilLanding() {
     form.segment ? ` (${SEGMENT_LABELS[form.segment] || form.segment})` : ""
   }.`;
 
+  const activeRoleTab = ROLE_TABS[roleTabIdx];
+
   return (
     <>
+      <ScrollProgressRibbon />
+
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
 
-      {/* NAVBAR ORIGINAL PRESERVADA + INDICADOR ATIVO NO SCROLL */}
+      {/* NAVBAR ORIGINAL PRESERVADA + INDICADOR DESLIZANTE NO SCROLL */}
       <header className="nav" id="nav">
         <div className="wrap nav__in">
           <a className="logo" href="#topo" aria-label="AuditaFácil.AI, início">
@@ -358,16 +408,30 @@ export function AuditaFacilLanding() {
             id="navLinks"
             aria-label="Seções"
           >
-            {NAV_SECTIONS.map((sec) => (
-              <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                className={activeNav === sec.id ? "is-active" : undefined}
-                onClick={() => setMenuOpen(false)}
-              >
-                {sec.label}
-              </a>
-            ))}
+            {NAV_SECTIONS.map((sec) => {
+              const isActive = activeNav === sec.id;
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  className={isActive ? "is-active" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {sec.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-bar"
+                      className="nav__active-bar"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                    />
+                  )}
+                </a>
+              );
+            })}
             <a
               className="nav__login"
               href={ADMIN_LOGIN_URL}
@@ -400,8 +464,15 @@ export function AuditaFacilLanding() {
       </header>
 
       <main id="conteudo">
-        {/* ABERTURA: título de resultado + simulação do app no iPhone 14 Pro */}
+        {/* ABERTURA: título de resultado + simulação no iPhone 14 Pro vivo */}
         <section className="hero" id="topo">
+          <div className="hero__bg-grid" aria-hidden="true" />
+          <motion.div
+            className="hero__bg-glow"
+            aria-hidden="true"
+            animate={{ scale: [1, 1.07, 1], opacity: [0.85, 1, 0.85] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+          />
           <div className="wrap hero__grid">
             <div className="hero__copy">
               <p className="kicker">O dono ausente. O olhar sempre presente.</p>
@@ -411,9 +482,14 @@ export function AuditaFacilLanding() {
                 de ação para restaurantes, supermercados e redes.
               </p>
               <div className="hero__ctas">
-                <a className="btn btn--blue btn--lg" href="#demo">
+                <motion.a
+                  className="btn btn--blue btn--lg"
+                  href="#demo"
+                  whileHover={{ y: -2, scale: 1.015 }}
+                  whileTap={{ scale: 0.98 }}
+                >
                   Solicite uma demonstração grátis
-                </a>
+                </motion.a>
                 <a
                   className="hero__wa"
                   href={buildWhatsAppUrl(
@@ -434,29 +510,40 @@ export function AuditaFacilLanding() {
 
             <HeroPhoneDemo
               onRequestDemoForSegment={handleRequestDemoForSegment}
+              onDemoEvent={(ev) => setDemoEvent(ev)}
+              externalExampleTrigger={phoneExampleTrigger}
             />
           </div>
         </section>
 
-        {/* PROVA */}
+        {/* PROVA COM CONTADORES ANIMADOS */}
         <section className="proof" aria-label="Números do AuditaFácil">
           <div className="wrap proof__in">
-            <p className="proof__client">
-              Restaurantes, supermercados e redes já auditam a operação pelo
-              app.
+            <p className="proof__client proof__live">
+              <span className="proof__pulse" aria-hidden="true" />
+              <span>
+                Restaurantes, supermercados e redes já auditam a operação pelo
+                app.
+              </span>
             </p>
             <dl className="proof__stats">
               <div>
                 <dt>Auditorias realizadas</dt>
-                <dd>+40 mil</dd>
+                <dd>
+                  <CountUpStat target={40} prefix="+" suffix=" mil" />
+                </dd>
               </div>
               <div>
                 <dt>Fotos de evidência</dt>
-                <dd>+230 mil</dd>
+                <dd>
+                  <CountUpStat target={230} prefix="+" suffix=" mil" />
+                </dd>
               </div>
               <div>
                 <dt>Empresas atendidas</dt>
-                <dd>+90</dd>
+                <dd>
+                  <CountUpStat target={90} prefix="+" durationMs={950} />
+                </dd>
               </div>
             </dl>
           </div>
@@ -465,178 +552,163 @@ export function AuditaFacilLanding() {
         {/* PROBLEMA E SOLUÇÃO */}
         <section className="sec sec--tint" id="problema">
           <div className="wrap">
-            <h2 className="sec__title">
-              Papel, planilha e grupo de WhatsApp não mostram o que aconteceu na
-              loja
-            </h2>
-            <p className="sec__lead">
-              Cada unidade sem supervisão real é um risco operacional,
-              financeiro e sanitário.
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <h2 className="sec__title">
+                Papel, planilha e grupo de WhatsApp não mostram o que aconteceu
+                na loja
+              </h2>
+              <p className="sec__lead">
+                Cada unidade sem supervisão real é um risco operacional,
+                financeiro e sanitário.
+              </p>
+            </motion.div>
             <div className="pain__list">
-              <div className="pain__item">
-                <h3>Checklist no papel ou na planilha</h3>
-                <p>Folhas que somem e planilhas que ninguém consolida.</p>
-                <p className="pain__fix">
-                  Com o AuditaFácil: checklist no celular e relatório pronto ao
-                  salvar.
-                </p>
-              </div>
-              <div className="pain__item">
-                <h3>Fotos soltas no grupo do WhatsApp</h3>
-                <p>
-                  Informação perdida no meio da conversa; ninguém sabe o que
-                  ficou para trás.
-                </p>
-                <p className="pain__fix">
-                  Com o AuditaFácil: cada foto fica na auditoria, e o alerta
-                  crítico chega ao gerente certo.
-                </p>
-              </div>
-              <div className="pain__item">
-                <h3>A “auditoria de gaveta”</h3>
-                <p>Checklist marcado sem ninguém ter passado na loja.</p>
-                <p className="pain__fix">
-                  Com o AuditaFácil: o GPS confere se a auditoria foi feita
-                  dentro da loja.
-                </p>
-              </div>
-              <div className="pain__item">
-                <h3>Medo da fiscalização</h3>
-                <p>
-                  Produto vencido, temperatura fora do limite, padrão diferente
-                  em cada unidade.
-                </p>
-                <p className="pain__fix">
-                  Com o AuditaFácil: histórico imutável, com fotos, pronto para
-                  a Vigilância.
-                </p>
-              </div>
+              {PAIN_ITEMS.map((item, idx) => (
+                <motion.div
+                  key={item.title}
+                  className="pain__item"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.problem}</p>
+                  <p className="pain__fix">{item.fix}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* COMO FUNCIONA + IMAC SHOWCASE */}
+        {/* COMO FUNCIONA + LINHA DO TEMPO ANIMADA + IMAC 3D */}
         <section className="sec" id="como-funciona">
           <div className="wrap">
-            <h2 className="sec__title">Três passos para ter controle real</h2>
+            <motion.h2
+              className="sec__title"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.5 }}
+            >
+              Três passos para ter controle real
+            </motion.h2>
             <ol className="timeline">
-              <li>
-                <span className="timeline__n" aria-hidden="true">
-                  1
-                </span>
-                <h3>Configure</h3>
-                <p>
-                  Cadastre as unidades, defina o raio de cada loja e monte seus
-                  checklists ou parta de um modelo.
-                </p>
-              </li>
-              <li>
-                <span className="timeline__n" aria-hidden="true">
-                  2
-                </span>
-                <h3>Execute</h3>
-                <p>
-                  A equipe recebe as tarefas do dia no celular e faz o checklist
-                  na loja, com foto e GPS.
-                </p>
-              </li>
-              <li>
-                <span className="timeline__n" aria-hidden="true">
-                  3
-                </span>
-                <h3>Decida</h3>
-                <p>
-                  Alertas na hora, resumo às 8h, planos de ação andando e a saúde
-                  de cada unidade no painel.
-                </p>
-              </li>
+              <span className="timeline__track" aria-hidden="true">
+                <motion.span
+                  className="timeline__track-fill"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </span>
+              {[
+                {
+                  n: "1",
+                  title: "Configure",
+                  desc: "Cadastre as unidades, defina o raio de cada loja e monte seus checklists ou parta de um modelo.",
+                },
+                {
+                  n: "2",
+                  title: "Execute",
+                  desc: "A equipe recebe as tarefas do dia no celular e faz o checklist na loja, com foto e GPS.",
+                },
+                {
+                  n: "3",
+                  title: "Decida",
+                  desc: "Alertas na hora, resumo às 8h, planos de ação andando e a saúde de cada unidade no painel.",
+                },
+              ].map((step, idx) => (
+                <motion.li
+                  key={step.n}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.48,
+                    delay: idx * 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <motion.span
+                    className="timeline__n"
+                    aria-hidden="true"
+                    initial={{ scale: 0.7 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 320,
+                      damping: 20,
+                      delay: idx * 0.14,
+                    }}
+                  >
+                    {step.n}
+                  </motion.span>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </motion.li>
+              ))}
             </ol>
 
             <PortalShowcase />
           </div>
         </section>
 
-        {/* RECURSOS BENTO GRID */}
+        {/* RECURSOS BENTO GRID VIVO */}
         <BentoRecursos />
 
-        {/* AUDY */}
-        <section className="sec" id="audy">
-          <div className="wrap audy">
-            <div className="audy__art audy--has-img" aria-hidden="true">
-              <span className="audy__glow" />
-              <span className="audy__mono">Audy</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="audy__img"
-                src={assetPath("/assets/audy.webp")}
-                alt=""
-                width={560}
-                height={560}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="audy__copy">
-              <p className="kicker kicker--blue">Conheça o Audy</p>
-              <h2 className="sec__title">O copiloto de IA do AuditaFácil</h2>
-              <p className="sec__lead">
-                O Audy trabalha junto com a sua equipe: tira dúvidas, ajuda a
-                montar a operação e, em breve, vai ler os resultados da sua rede
-                para apontar onde agir primeiro.
-              </p>
-              <ul className="audy__list">
-                <li>
-                  <b>Tira as suas dúvidas</b>
-                  <span>
-                    Pergunte aqui mesmo, a qualquer hora. Ele responde com base
-                    na documentação oficial.
-                  </span>
-                </li>
-                <li>
-                  <b>Cria checklists para a sua empresa</b>
-                  <span>
-                    A partir do ramo e do perfil do seu negócio, sem começar do
-                    zero.
-                  </span>
-                </li>
-                <li>
-                  <b>Analisa o resultado da operação</b>{" "}
-                  <em className="tag-soon">Em breve</em>
-                  <span>
-                    Mostra o que piorou, em qual loja e o que priorizar.
-                  </span>
-                </li>
-              </ul>
-              <button
-                className="btn btn--blue"
-                type="button"
-                onClick={() => setAudyOpen(true)}
-              >
-                Fale com o Audy
-              </button>
-            </div>
-          </div>
-        </section>
+        {/* AUDY SHOWCASE 3D INTERATIVO */}
+        <AudyShowcaseSection onOpenAudy={() => setAudyOpen(true)} />
 
         {/* PARA QUEM */}
         <section className="sec" id="para-quem">
           <div className="wrap who">
-            <div className="who__intro">
+            <motion.div
+              className="who__intro"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+            >
               <h2 className="sec__title">Não é só para grandes empresas</h2>
               <p className="sec__lead">
                 Se você tem processos e tem equipe, o AuditaFácil resolve. Do
                 restaurante com uma unidade à rede com dezenas de lojas.
               </p>
               <ul className="segs" aria-label="Segmentos atendidos">
-                <li>Restaurantes e bares</li>
-                <li>Supermercados</li>
-                <li>Franquias</li>
-                <li>Varejo</li>
-                <li>Indústria de alimentos</li>
-                <li>Clínicas</li>
+                {[
+                  "Restaurantes e bares",
+                  "Supermercados",
+                  "Franquias",
+                  "Varejo",
+                  "Indústria de alimentos",
+                  "Clínicas",
+                ].map((segName, idx) => (
+                  <motion.li
+                    key={segName}
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.32, delay: idx * 0.05 }}
+                    whileHover={{ y: -2, borderColor: "#1530E8" }}
+                  >
+                    {segName}
+                  </motion.li>
+                ))}
               </ul>
-            </div>
+            </motion.div>
+
             <div className="who__tabs">
               <div
                 className="tabs"
@@ -659,24 +731,27 @@ export function AuditaFacilLanding() {
                   </button>
                 ))}
               </div>
-              {ROLE_TABS.map((tab, idx) => (
-                <div
-                  key={tab.panelId}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeRoleTab.panelId}
                   className="tabpanel"
                   role="tabpanel"
-                  id={tab.panelId}
-                  aria-labelledby={tab.id}
+                  id={activeRoleTab.panelId}
+                  aria-labelledby={activeRoleTab.id}
                   tabIndex={0}
-                  hidden={idx !== roleTabIdx}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
                 >
-                  <blockquote>{tab.quote}</blockquote>
+                  <blockquote>{activeRoleTab.quote}</blockquote>
                   <ul className="ticks">
-                    {tab.ticks.map((item) => (
+                    {activeRoleTab.ticks.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </div>
-              ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </section>
@@ -684,47 +759,62 @@ export function AuditaFacilLanding() {
         {/* SEGURANÇA */}
         <section className="sec sec--tint" id="seguranca">
           <div className="wrap rules rules--solo">
-            <h3 className="rules__title">Três regras que não se negociam</h3>
+            <motion.h3
+              className="rules__title"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.45 }}
+            >
+              Três regras que não se negociam
+            </motion.h3>
             <ul className="rules__list">
-              <li>
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <rect x="8" y="17" width="24" height="17" rx="4" />
-                  <path d="M13 17v-4a7 7 0 0 1 14 0v4" />
-                </svg>
-                <div>
-                  <h3>Isolamento total</h3>
-                  <p>
-                    Dados, fotos e relatórios de cada empresa ficam isolados e
-                    nunca se misturam com os de outro cliente.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <path d="M20 36s11-10.5 11-19a11 11 0 0 0-22 0c0 8.5 11 19 11 19z" />
-                  <circle cx="20" cy="17" r="4" />
-                </svg>
-                <div>
-                  <h3>Veracidade geográfica</h3>
-                  <p>
-                    Cada auditoria registra onde foi feita. Fim do checklist
-                    marcado de longe.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <path d="M11 5h13l7 7v23H11z" />
-                  <path d="M24 5v7h7M16 21l3 3 6-6" />
-                </svg>
-                <div>
-                  <h3>Memória imutável</h3>
-                  <p>
-                    Auditoria concluída vira documento somente leitura. Mudar um
-                    modelo hoje não reescreve o passado.
-                  </p>
-                </div>
-              </li>
+              {[
+                {
+                  title: "Isolamento total",
+                  desc: "Dados, fotos e relatórios de cada empresa ficam isolados e nunca se misturam com os de outro cliente.",
+                  icon: (
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <rect x="8" y="17" width="24" height="17" rx="4" />
+                      <path d="M13 17v-4a7 7 0 0 1 14 0v4" />
+                    </svg>
+                  ),
+                },
+                {
+                  title: "Veracidade geográfica",
+                  desc: "Cada auditoria registra onde foi feita. Fim do checklist marcado de longe.",
+                  icon: (
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <path d="M20 36s11-10.5 11-19a11 11 0 0 0-22 0c0 8.5 11 19 11 19z" />
+                      <circle cx="20" cy="17" r="4" />
+                    </svg>
+                  ),
+                },
+                {
+                  title: "Memória imutável",
+                  desc: "Auditoria concluída vira documento somente leitura. Mudar um modelo hoje não reescreve o passado.",
+                  icon: (
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                      <path d="M11 5h13l7 7v23H11z" />
+                      <path d="M24 5v7h7M16 21l3 3 6-6" />
+                    </svg>
+                  ),
+                },
+              ].map((rule, idx) => (
+                <motion.li
+                  key={rule.title}
+                  initial={{ opacity: 0, x: 18 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.44, delay: idx * 0.1 }}
+                >
+                  {rule.icon}
+                  <div>
+                    <h3>{rule.title}</h3>
+                    <p>{rule.desc}</p>
+                  </div>
+                </motion.li>
+              ))}
             </ul>
           </div>
         </section>
@@ -774,8 +864,27 @@ export function AuditaFacilLanding() {
 
         {/* FECHAMENTO: a única faixa azul, com o formulário de demonstração */}
         <section className="final" id="demo" ref={demoSectionRef}>
+          <motion.span
+            className="final__orb final__orb--1"
+            aria-hidden="true"
+            animate={{ scale: [1, 1.12, 1], x: [0, 18, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.span
+            className="final__orb final__orb--2"
+            aria-hidden="true"
+            animate={{ scale: [1, 1.1, 1], y: [0, -16, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          />
+
           <div className="wrap final__grid">
-            <div className="final__copy">
+            <motion.div
+              className="final__copy"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5 }}
+            >
               <h2>Veja o AuditaFácil funcionando na sua operação</h2>
               <p>
                 Mostramos o app e o painel com checklists do seu segmento. Sem
@@ -784,9 +893,7 @@ export function AuditaFacilLanding() {
               <ul className="final__steps">
                 <li>Você preenche o formulário</li>
                 <li>Respondemos em até 1 dia útil</li>
-                <li>
-                  Marcamos a demonstração no melhor horário para você
-                </li>
+                <li>Marcamos a demonstração no melhor horário para você</li>
               </ul>
               <dl className="final__contact">
                 <div>
@@ -816,30 +923,42 @@ export function AuditaFacilLanding() {
                   </dd>
                 </div>
               </dl>
-            </div>
+            </motion.div>
 
-            <form
+            <motion.form
               className="contact"
               id="demoForm"
               noValidate
               onSubmit={handleDemoSubmit}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               {!submitted ? (
                 <>
                   <h3>Solicite uma demonstração grátis</h3>
 
-                  {prefillNote && (
-                    <div className="form-prefill" role="status">
-                      <span>✓ {prefillNote}</span>
-                      <button
-                        type="button"
-                        aria-label="Limpar aviso"
-                        onClick={() => setPrefillNote(null)}
+                  <AnimatePresence>
+                    {prefillNote && (
+                      <motion.div
+                        className="form-prefill"
+                        role="status"
+                        initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       >
-                        ×
-                      </button>
-                    </div>
-                  )}
+                        <span>✓ {prefillNote}</span>
+                        <button
+                          type="button"
+                          aria-label="Limpar aviso"
+                          onClick={() => setPrefillNote(null)}
+                        >
+                          ×
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className="f">
                     <label htmlFor="dNome">Nome e sobrenome</label>
@@ -1014,20 +1133,29 @@ export function AuditaFacilLanding() {
                     </p>
                   )}
 
-                  <button
+                  <motion.button
                     className="btn btn--blue btn--lg"
                     type="submit"
                     id="demoSubmit"
+                    whileTap={{ scale: 0.98 }}
                   >
                     Solicitar demonstração grátis
-                  </button>
+                  </motion.button>
                   <p className="contact__note">
                     Demonstração de 20 min com checklists do seu segmento · Sem
                     compromisso.
                   </p>
                 </>
               ) : (
-                <div className="contact__ok" id="demoOk" tabIndex={-1} ref={okBoxRef}>
+                <motion.div
+                  className="contact__ok"
+                  id="demoOk"
+                  tabIndex={-1}
+                  ref={okBoxRef}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                >
                   <span className="contact__ok-badge">✓ Solicitação pronta</span>
                   <h3>Pedido recebido!</h3>
                   <p>
@@ -1056,9 +1184,9 @@ export function AuditaFacilLanding() {
                   >
                     Editar meus dados
                   </button>
-                </div>
+                </motion.div>
               )}
-            </form>
+            </motion.form>
           </div>
         </section>
       </main>
@@ -1170,6 +1298,15 @@ export function AuditaFacilLanding() {
         </div>
       </footer>
 
+      {/* MASCOTE 3D AUDY VIVO QUE ACOMPANHA O SCROLL E APONTA PARA CADA SEÇÃO */}
+      <AudyGuide
+        activeSection={activeSection}
+        demoEvent={demoEvent}
+        chatOpen={audyOpen}
+        onOpenChat={() => setAudyOpen(true)}
+        onTriggerPhoneExample={() => setPhoneExampleTrigger((n) => n + 1)}
+      />
+
       {/* WHATSAPP FLUTUANTE ORIGINAL */}
       <a
         className="wa-float whatsapp-float"
@@ -1186,7 +1323,7 @@ export function AuditaFacilLanding() {
         <span>Fale conosco</span>
       </a>
 
-      {/* AUDY COPILOT WIDGET FUNCIONAL */}
+      {/* AUDY COPILOT CHAT DRAWER */}
       <AudyWidget open={audyOpen} onOpenChange={setAudyOpen} />
     </>
   );
