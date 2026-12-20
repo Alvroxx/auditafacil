@@ -5,14 +5,16 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
   variable: "--font-jakarta",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B1240",
+  themeColor: "#18233A",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -21,11 +23,18 @@ export const metadata: Metadata = {
   ),
   title: "AuditaFácil.AI | Saiba como está cada loja, sem precisar estar lá",
   description:
-    "Checklists com foto e GPS, alertas críticos no WhatsApp e planos de ação 5W2H para restaurantes, supermercados e redes. Usuários ilimitados e app 100% offline.",
+    "Checklists com foto e GPS, alertas críticos no WhatsApp e planos de ação para todas as suas unidades. Para restaurantes, supermercados, franquias e redes. Solicite uma demonstração grátis.",
+  icons: {
+    icon: [
+      { url: "./favicon.ico" },
+      { url: "./favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "./apple-touch-icon.png",
+  },
   openGraph: {
-    title: "AuditaFácil.AI — O dono ausente. O olhar sempre presente.",
+    title: "AuditaFácil.AI | O dono ausente, o olhar sempre presente",
     description:
-      "Auditoria digital operacional com foto, geofencing, alertas críticos no WhatsApp e histórico imutável.",
+      "Do checklist à tomada de decisão, em um só lugar. Solicite uma demonstração grátis.",
     type: "website",
     locale: "pt_BR",
     siteName: "AuditaFácil.AI",
@@ -34,7 +43,7 @@ export const metadata: Metadata = {
         url: "/assets/portal-dashboard.webp",
         width: 1440,
         height: 900,
-        alt: "Dashboard Executivo — AuditaFácil.AI",
+        alt: "Painel do AuditaFácil.AI",
       },
     ],
   },
@@ -47,9 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={jakarta.variable} suppressHydrationWarning>
-      <body className="min-h-screen bg-white text-[#0B1240] antialiased">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,5 +1,5 @@
-import { AuditaFacilExperience } from "@/components/AuditaFacilExperience";
+import { AuditaFacilLanding } from "@/components/AuditaFacilLanding";
 
 export default function HomePage() {
-  return <AuditaFacilExperience />;
+  return <AuditaFacilLanding />;
 }

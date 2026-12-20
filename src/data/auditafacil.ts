@@ -1,426 +1,287 @@
-export const AUDITAFACIL_LINKS = {
-  portalLogin: "https://admin.auditafacil.ai/",
-  revenda: "https://www.auditafacil.ai/revenda/",
-  instagram: "https://www.instagram.com/auditafacil.ai/",
-  whatsappNumber: "5585994539402",
-  whatsappDisplay: "(85) 99453-9402",
-  whatsappBase:
-    "https://wa.me/5585994539402?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20o%20AuditaF%C3%A1cil.AI",
-  whatsappFaq:
-    "https://wa.me/5585994539402?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20AuditaF%C3%A1cil.",
-};
+export const WHATSAPP_NUMBER = "5585994539402";
+export const WHATSAPP_DISPLAY = "(85) 99453-9402";
+export const INSTAGRAM_URL = "https://www.instagram.com/auditafacil.ai/";
+export const ADMIN_LOGIN_URL = "https://admin.auditafacil.ai";
 
-export const METRICS = [
-  { value: "+40 mil", label: "Auditorias realizadas", detail: "com registro fotográfico e GPS" },
-  { value: "+230 mil", label: "Fotos de evidência", detail: "comprimidas e auditáveis no campo" },
-  { value: "+90", label: "Empresas atendidas", detail: "restaurantes, supermercados e redes" },
-  { value: "Ilimitados", label: "Usuários em todos os planos", detail: "sem cobrança por assento ou módulo" },
-];
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
-export type SegmentKey = "restaurante" | "supermercado" | "lanchonete" | "clinica";
+export interface DemoItem {
+  t: string;
+  crit?: boolean;
+  bad?: string;
+  fix?: string;
+}
 
-export interface SimCheckItem {
+export interface DemoSegment {
   id: string;
   label: string;
-  critical?: boolean;
-  failValue: string;
-  actionTitle: string;
-  actionOwner: string;
+  demoSelectValue: string;
+  unit: string;
+  title: string;
+  items: DemoItem[];
 }
 
-export interface SegmentSimulation {
-  key: SegmentKey;
-  label: string;
-  checklistName: string;
-  unitName: string;
-  items: SimCheckItem[];
-}
-
-export const SEGMENT_SIMULATIONS: SegmentSimulation[] = [
+export const DEMO_SEGMENTS: DemoSegment[] = [
   {
-    key: "restaurante",
+    id: "restaurante",
     label: "Restaurante",
-    checklistName: "Fechamento da cozinha",
-    unitName: "Unidade Centro",
+    demoSelectValue: "restaurante",
+    unit: "Unidade Centro",
+    title: "Fechamento da cozinha",
     items: [
+      { t: "Fogões e chapas desligados" },
       {
-        id: "r1",
-        label: "Fogões e chapas desligados",
-        failValue: "Chapa lateral ligada após expediente",
-        actionTitle: "Revisar rotina de desligamento com plantonista",
-        actionOwner: "Chef de Cozinha",
+        t: "Câmara fria até 4 °C",
+        crit: true,
+        bad: "lido 9,8 °C",
+        fix: "Verificar vedação e compressor da câmara fria",
       },
+      { t: "Bancadas e utensílios higienizados" },
       {
-        id: "r2",
-        label: "Câmara fria até 4 °C",
-        critical: true,
-        failValue: "8,4 °C — fora da faixa segura",
-        actionTitle: "Trocar borracha da câmara fria e revisar termostato",
-        actionOwner: "Gerente da Unidade",
+        t: "Gás fechado",
+        crit: true,
+        bad: "registro aberto",
+        fix: "Fechar o registro e revisar o procedimento de fechamento",
       },
-      {
-        id: "r3",
-        label: "Bancadas e utensílios higienizados",
-        failValue: "Bancada de preparo sem sanitização",
-        actionTitle: "Reforçar checklist de sanitização pós-turno",
-        actionOwner: "Líder de Turno",
-      },
-      {
-        id: "r4",
-        label: "Gás fechado",
-        critical: true,
-        failValue: "Registro principal parcialmente aberto",
-        actionTitle: "Instalar trava visual no registro de gás",
-        actionOwner: "Manutenção",
-      },
-      {
-        id: "r5",
-        label: "Lixo retirado e lixeiras limpas",
-        failValue: "Resíduo orgânico mantido na cozinha",
-        actionTitle: "Descartar resíduos e higienizar lixeiras",
-        actionOwner: "Auxiliar de Limpeza",
-      },
+      { t: "Lixo retirado e lixeiras limpas" },
     ],
   },
   {
-    key: "supermercado",
+    id: "supermercado",
     label: "Supermercado",
-    checklistName: "Abertura de loja & perecíveis",
-    unitName: "Loja Shopping",
+    demoSelectValue: "supermercado",
+    unit: "Loja Aldeota",
+    title: "Ronda de abertura",
     items: [
       {
-        id: "s1",
-        label: "Balcão do açougue entre 0 °C e 4 °C",
-        critical: true,
-        failValue: "7,2 °C no balcão central",
-        actionTitle: "Acionar refrigeração e remanejar cortes",
-        actionOwner: "Encarregado Açougue",
+        t: "Vencidos retirados da gôndola",
+        crit: true,
+        bad: "3 itens vencidos no laticínio",
+        fix: "Retirar lotes vencidos e revisar o giro de estoque",
       },
+      { t: "Etiquetas de preço conferidas" },
       {
-        id: "s2",
-        label: "Validade dos laticínios conferida (PVPS)",
-        critical: true,
-        failValue: "3 lotes vencendo hoje na gôndola",
-        actionTitle: "Retirar lotes críticos e aplicar etiqueta de giro",
-        actionOwner: "Líder de Frios",
+        t: "Ilha de congelados até -18 °C",
+        crit: true,
+        bad: "lido -8 °C",
+        fix: "Acionar a manutenção da ilha de congelados",
       },
-      {
-        id: "s3",
-        label: "Hortifrúti sem itens avariados",
-        failValue: "Caixas com frutas amassadas expostas",
-        actionTitle: "Fazer triagem imediata da banca",
-        actionOwner: "Repositor Hortifrúti",
-      },
-      {
-        id: "s4",
-        label: "Piso limpo, seco e sinalizado",
-        failValue: "Acúmulo de água próximo ao corredor 4",
-        actionTitle: "Secar corredor e posicionar cone de aviso",
-        actionOwner: "Equipe de Limpeza",
-      },
-      {
-        id: "s5",
-        label: "Fundo de troco e PDVs conferidos",
-        failValue: "Caixa 3 sem bobina reserva",
-        actionTitle: "Repor bobinas nos PDVs antes da abertura",
-        actionOwner: "Fiscal de Caixa",
-      },
+      { t: "Corredores livres e limpos" },
+      { t: "Extintores no lugar e sinalizados" },
     ],
   },
   {
-    key: "lanchonete",
+    id: "lanchonete",
     label: "Lanchonete",
-    checklistName: "Início de turno & salão",
-    unitName: "Unidade Bairro",
+    demoSelectValue: "restaurante",
+    unit: "Unidade Shopping",
+    title: "Fechamento da lanchonete",
     items: [
+      { t: "Chapa e fritadeira desligadas" },
       {
-        id: "l1",
-        label: "Óleo da fritadeira dentro do padrão",
-        critical: true,
-        failValue: "Óleo escurecido acima do limite",
-        actionTitle: "Realizar troca completa do óleo e filtrar cuba",
-        actionOwner: "Operador de Chapa",
+        t: "Óleo da fritadeira no padrão",
+        crit: true,
+        bad: "óleo escurecido",
+        fix: "Trocar o óleo e registrar a data",
       },
+      { t: "Balcão e vitrine higienizados" },
       {
-        id: "l2",
-        label: "Geladeira de bebidas a 2 °C",
-        failValue: "6,5 °C — porta com vedação frouxa",
-        actionTitle: "Ajustar dobradiça da expositora",
-        actionOwner: "Gerente de Turno",
+        t: "Freezer fechado e na temperatura",
+        crit: true,
+        bad: "porta mal vedada",
+        fix: "Trocar a borracha da porta do freezer",
       },
-      {
-        id: "l3",
-        label: "Molhos e insumos etiquetados com validade",
-        critical: true,
-        failValue: "Bisnagas sem etiqueta de abertura",
-        actionTitle: "Descartar sem rastreio e reetiquetar lote",
-        actionOwner: "Líder de Cozinha",
-      },
-      {
-        id: "l4",
-        label: "Vitrine e balcão padronizados",
-        failValue: "Vitrine com iluminação desligada",
-        actionTitle: "Substituir fita LED da vitrine",
-        actionOwner: "Manutenção",
-      },
-      {
-        id: "l5",
-        label: "Uniformes e EPIs completos na equipe",
-        failValue: "1 atendente sem touca descartável",
-        actionTitle: "Fornecer kit EPI no vestiário",
-        actionOwner: "Supervisor",
-      },
+      { t: "Caixa conferido e fechado" },
     ],
   },
   {
-    key: "clinica",
+    id: "clinica",
     label: "Clínica",
-    checklistName: "Conformidade & esterilização",
-    unitName: "Unidade Jardins",
+    demoSelectValue: "saude",
+    unit: "Unidade Sul",
+    title: "Abertura da clínica",
     items: [
+      { t: "Recepção limpa e organizada" },
       {
-        id: "c1",
-        label: "Geladeira de vacinas entre 2 °C e 8 °C",
-        critical: true,
-        failValue: "9,1 °C — pico térmico detectado",
-        actionTitle: "Acionar contingência térmica e técnico de frio",
-        actionOwner: "Resp. Técnica",
+        t: "Geladeira de vacinas de 2 a 8 °C",
+        crit: true,
+        bad: "lido 10,2 °C",
+        fix: "Transferir as vacinas e acionar a manutenção",
       },
+      { t: "Banheiros limpos e abastecidos" },
       {
-        id: "c2",
-        label: "Autoclave com ciclo e teste biológico ok",
-        critical: true,
-        failValue: "Registro do ciclo da manhã pendente",
-        actionTitle: "Validar teste biológico antes de liberar kit",
-        actionOwner: "Enfermagem",
+        t: "Coletor de perfurocortantes no limite",
+        crit: true,
+        bad: "coletor acima do limite",
+        fix: "Substituir o coletor e agendar a coleta",
       },
-      {
-        id: "c3",
-        label: "Descarte de perfurocortantes dentro do limite",
-        failValue: "Caixa Descarpack acima da linha tracejada",
-        actionTitle: "Lacrar caixa e substituir imediatamente",
-        actionOwner: "Auxiliar de Sala",
-      },
-      {
-        id: "c4",
-        label: "Recepção higienizada e álcool abastecido",
-        failValue: "Dispenser da entrada vazio",
-        actionTitle: "Reabastecer dispensers da recepção",
-        actionOwner: "Recepção",
-      },
-      {
-        id: "c5",
-        label: "Consultórios prontos com kit descartável",
-        failValue: "Sala 2 sem lençol de papel reserva",
-        actionTitle: "Repor insumos nos consultórios",
-        actionOwner: "Apoio Clínico",
-      },
+      { t: "Ar-condicionado funcionando" },
     ],
   },
 ];
 
-export const PAIN_COMPARISONS = [
-  {
-    problemTitle: "Checklist no papel ou na planilha",
-    problemDesc: "Folhas que somem e planilhas que ninguém consolida.",
-    solutionDesc: "Checklist no celular e relatório pronto ao salvar.",
-  },
-  {
-    problemTitle: "Fotos soltas no grupo do WhatsApp",
-    problemDesc: "Informação perdida no meio da conversa; ninguém sabe o que ficou para trás.",
-    solutionDesc: "Cada foto fica na auditoria, e o alerta crítico chega ao gerente certo.",
-  },
-  {
-    problemTitle: "A “auditoria de gaveta”",
-    problemDesc: "Checklist marcado sem ninguém ter passado na loja.",
-    solutionDesc: "O GPS confere se a auditoria foi feita dentro do raio da loja.",
-  },
-  {
-    problemTitle: "Medo da fiscalização",
-    problemDesc: "Produto vencido, temperatura fora do limite, padrão diferente em cada unidade.",
-    solutionDesc: "Histórico imutável, com fotos, pronto para a Vigilância.",
-  },
-];
+export const DEMO_STEPS = ["Checklist", "Alerta", "Correção"] as const;
+export const DEMO_OWNERS = [
+  "Gerente da unidade",
+  "Líder de turno",
+  "Manutenção",
+] as const;
 
-export const THREE_STEPS = [
-  {
-    num: "01",
-    title: "Configure",
-    description:
-      "Cadastre as unidades (pelo CEP e CNPJ), defina o raio de geofencing de cada loja e monte seus checklists — ou parta de um modelo pronto.",
-  },
-  {
-    num: "02",
-    title: "Execute",
-    description:
-      "A equipe recebe as tarefas do dia no celular e realiza o checklist na loja com câmera própria, foto de evidência e GPS — mesmo sem internet.",
-  },
-  {
-    num: "03",
-    title: "Decida",
-    description:
-      "Alertas críticos na hora no WhatsApp, resumo às 8h, planos de ação 5W2H andando no Kanban e a saúde de cada unidade em tempo real no painel.",
-  },
-];
+export interface PortalTab {
+  id: string;
+  tabId: string;
+  panelId: string;
+  label: string;
+  image: string;
+  alt: string;
+  captionTitle: string;
+  captionText: string;
+}
 
-export const PORTAL_SCREENS = [
+export const PORTAL_TABS: PortalTab[] = [
   {
-    id: "dashboard",
-    label: "Painel Executivo",
-    title: "A saúde da rede inteira em um olhar",
-    description:
-      "Total de aplicações, taxa de adesão, tarefas atrasadas e velocímetro de conformidade por período, unidade, departamento e template.",
+    id: "painel",
+    tabId: "tsPainel",
+    panelId: "psPainel",
+    label: "Painel",
     image: "/assets/portal-dashboard.webp",
-    highlight: "Taxa de adesão 100% · Nota média 79,9%",
+    alt: "Painel do AuditaFácil com total de aplicações, tarefas concluídas, taxa de adesão de 100% e velocímetro de nota em 79,9%",
+    captionTitle: "Visão global da rede:",
+    captionText:
+      "acompanhe aplicações, taxa de adesão, pendências do dia e velocímetro de conformidade em tempo real.",
   },
   {
     id: "operacional",
+    tabId: "tsOper",
+    panelId: "psOper",
     label: "Operacional",
-    title: "A operação do dia, loja por loja",
-    description:
-      "Acompanhe em tempo real o que já foi concluído, o que está no prazo e o que atrasou em cada setor, com semáforo de notas e versão para imprimir.",
     image: "/assets/portal-operacional.webp",
-    highlight: "Visão em tempo real · Semáforo por setor",
+    alt: "Tela Operacional com cinco checklists concluídos na Matriz, adesão de 100% e conformidade média de 81%",
+    captionTitle: "Acompanhamento loja por loja:",
+    captionText:
+      "veja o que já foi executado, o que está no prazo e a conformidade de cada setor da unidade.",
   },
   {
     id: "evolucao",
+    tabId: "tsEvol",
+    panelId: "psEvol",
     label: "Evolução",
-    title: "Tendência de conformidade e ranking entre unidades",
-    description:
-      "Compare a evolução da nota média e da taxa de adesão ao longo do mês para identificar gargalos antes que virem prejuízo ou autuação.",
     image: "/assets/portal-dashboard-graficos.webp",
-    highlight: "Histórico comparativo · Decisão baseada em dados",
+    alt: "Gráficos de evolução da nota média e da taxa de adesão dos checklists ao longo do mês",
+    captionTitle: "Histórico e tendência:",
+    captionText:
+      "compare a evolução da nota média e da adesão ao longo do mês para identificar padrões e agir cedo.",
   },
 ];
 
-export const ROLE_PROFILES = [
-  {
-    id: "dono",
-    label: "Dono ou diretor",
-    quote: "“Quero saber como estão todas as lojas sem ligar para cada gerente.”",
-    bullets: [
-      "Painel com a saúde de toda a rede em tempo real",
-      "Ranking comparativo entre unidades e setores",
-      "Resumo diário às 8h no WhatsApp com o placar de cada loja",
-      "Histórico imutável com fotos pronto para fiscalizações e franquias",
-    ],
-  },
-  {
-    id: "gerente",
-    label: "Gerente",
-    quote: "“Preciso ser avisado no instante em que algo crítico foge do padrão.”",
-    bullets: [
-      "Alerta crítico instantâneo no WhatsApp com relato e foto da loja",
-      "Não conformidades viram plano de ação 5W2H em 1 clique",
-      "Kanban com controle de SLA que esquenta de cor perto do prazo",
-      "Acompanhamento de tarefas pendentes e atrasadas sem cobrar no grupo",
-    ],
-  },
-  {
-    id: "campo",
-    label: "Equipe de campo",
-    quote: "“Preciso de um app rápido que não trave e funcione até no subsolo.”",
-    bullets: [
-      "Funciona 100% sem internet na loja e sincroniza ao voltar o sinal",
-      "Câmera própria leve que comprime fotos na hora sem travar o celular",
-      "8 tipos de resposta, de foto a temperatura e valor em R$",
-      "Lembretes antes do prazo para nada ficar esquecido no turno",
-    ],
-  },
-];
+export interface OpsStoreSnapshot {
+  id: string;
+  label: string;
+  adherence: string;
+  avgScore: string;
+  alerts: number;
+  rows: Array<{
+    name: string;
+    status: string;
+    score: string;
+    tone: "ok" | "warn" | "bad";
+  }>;
+}
 
-export const SEGMENTS_LIST = [
-  "Restaurantes e bares",
-  "Supermercados",
-  "Franquias",
-  "Varejo",
-  "Indústria de alimentos",
-  "Clínicas",
-];
-
-export const NON_NEGOTIABLE_RULES = [
+export const OPS_STORE_SNAPSHOTS: OpsStoreSnapshot[] = [
   {
-    title: "Isolamento total",
-    description:
-      "Dados, fotos e relatórios de cada empresa ficam completamente isolados e nunca se misturam com os de outro cliente.",
-    badge: "Segurança Multi-Tenant",
-  },
-  {
-    title: "Veracidade geográfica",
-    description:
-      "Cada auditoria registra exatamente onde foi feita via geofencing. Fim definitivo do checklist marcado de longe.",
-    badge: "Geofencing GPS",
-  },
-  {
-    title: "Memória imutável",
-    description:
-      "Auditoria concluída vira documento somente leitura. Mudar um modelo hoje jamais reescreve o passado.",
-    badge: "Pronto para Vigilância & ISO",
-  },
-];
-
-export const PLAN_TIERS = [
-  {
-    name: "Até 5 lojas",
-    badge: "Início Estruturado",
-    description:
-      "Para quem quer tirar o checklist do papel e padronizar as primeiras unidades com rigor operacional.",
-    priceLabel: "Sob consulta",
-    featured: false,
-  },
-  {
-    name: "De 6 a 10 lojas",
-    badge: "Mais Procurado",
-    description:
-      "Para redes em crescimento que precisam comparar unidades, acompanhar adesão e cobrar correções com SLA.",
-    priceLabel: "Sob consulta",
-    featured: true,
-  },
-  {
-    name: "Mais de 10 lojas",
-    badge: "Redes & Franquias",
-    description:
-      "Para grandes operações, redes e franqueadoras. Condições combinadas diretamente com o nosso time.",
-    priceLabel: "Sob consulta",
-    featured: false,
-  },
-];
-
-export const INCLUDED_FEATURES = [
-  {
-    group: "Auditoria em campo",
-    items: [
-      "Checklists com 8 tipos de resposta",
-      "Recorrentes ou esporádicos, sob demanda",
-      "“Não se aplica” com justificativa obrigatória",
-      "Fotos de evidência e GPS (geofencing) da loja",
-      "Funciona sem internet na loja",
+    id: "matriz",
+    label: "Matriz",
+    adherence: "100%",
+    avgScore: "81%",
+    alerts: 0,
+    rows: [
+      { name: "Início de turno", status: "✓ Concluído", score: "93%", tone: "ok" },
+      { name: "Açougue", status: "✓ Concluído", score: "70%", tone: "warn" },
+      { name: "Hortifrúti", status: "✓ Concluído", score: "71%", tone: "warn" },
+      { name: "Laticínios", status: "✓ Concluído", score: "100%", tone: "ok" },
     ],
   },
   {
-    group: "Gestão da rede",
-    items: [
-      "Tarefas delegadas à loja ou ao setor",
-      "Lembretes antes do prazo e alerta de atraso",
-      "Painel, ranking e filtros por loja",
-      "Exportação em PDF (com sua marca), Excel e CSV",
-      "Histórico imutável somente leitura",
+    id: "centro",
+    label: "Centro",
+    adherence: "100%",
+    avgScore: "93%",
+    alerts: 1,
+    rows: [
+      { name: "Abertura de loja", status: "✓ Concluído", score: "96%", tone: "ok" },
+      { name: "Câmara fria", status: "⚠ Alerta crítico", score: "62%", tone: "bad" },
+      { name: "Salão e caixa", status: "✓ Concluído", score: "98%", tone: "ok" },
+      { name: "Fechamento", status: "✓ Concluído", score: "94%", tone: "ok" },
     ],
   },
   {
-    group: "Ação e comunicação",
-    items: [
-      "Alertas críticos e resumo diário no WhatsApp",
-      "Plano de ação 5W2H e Kanban com SLA",
-      "Usuários ilimitados, por convite",
-      "Cadastro de loja pelo CEP e CNPJ",
-      "Audy, o copiloto de IA, para tirar dúvidas",
-      "Análise dos resultados pelo Audy (Em breve)",
+    id: "shopping",
+    label: "Shopping",
+    adherence: "92%",
+    avgScore: "76%",
+    alerts: 0,
+    rows: [
+      { name: "Abertura", status: "✓ Concluído", score: "88%", tone: "ok" },
+      { name: "Cozinha quente", status: "✓ Concluído", score: "72%", tone: "warn" },
+      { name: "Vitrine e balcão", status: "✓ Concluído", score: "84%", tone: "ok" },
+      { name: "Estoque seco", status: "✓ Concluído", score: "79%", tone: "warn" },
     ],
   },
 ];
 
-export const FAQ_ITEMS = [
+export interface PricingTier {
+  id: string;
+  title: string;
+  description: string;
+  unitsRangeValue: string;
+  ctaLabel: string;
+  minUnits: number;
+  maxUnits: number;
+}
+
+export const PRICING_TIERS: PricingTier[] = [
+  {
+    id: "ate-5",
+    title: "Até 5 lojas",
+    description:
+      "Para quem quer tirar o checklist do papel e padronizar as primeiras unidades.",
+    unitsRangeValue: "2-5",
+    ctaLabel: "Pedir proposta para até 5 lojas",
+    minUnits: 1,
+    maxUnits: 5,
+  },
+  {
+    id: "6-a-10",
+    title: "De 6 a 10 lojas",
+    description:
+      "Para redes em crescimento que precisam comparar unidades e cobrar correções.",
+    unitsRangeValue: "6-10",
+    ctaLabel: "Pedir proposta para 6 a 10 lojas",
+    minUnits: 6,
+    maxUnits: 10,
+  },
+  {
+    id: "mais-de-10",
+    title: "Mais de 10 lojas",
+    description:
+      "Para redes e franquias. Condições combinadas com o nosso time.",
+    unitsRangeValue: "11-50",
+    ctaLabel: "Falar sobre +10 lojas",
+    minUnits: 11,
+    maxUnits: 999,
+  },
+];
+
+export interface FaqItem {
+  q: string;
+  a: string;
+  hasDemoLink?: boolean;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
   {
     q: "Como funciona a demonstração?",
     a: "Uma pessoa do nosso time mostra o AuditaFácil com checklists do seu segmento e responde às suas dúvidas. Basta preencher o formulário: respondemos em até 1 dia útil.",
@@ -435,11 +296,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Como funcionam os alertas no WhatsApp? Preciso conectar meu número?",
-    a: "Não precisa. Os avisos saem de um número oficial do AuditaFácil. Quando um item crítico é reprovado, o gerente da unidade recebe na hora o relato com a foto — respeitando inclusive o horário de quem opera de madrugada.",
+    a: "Não precisa. Os avisos saem de um número oficial do AuditaFácil. Quando um item crítico é reprovado, o gerente da unidade recebe na hora o relato com a foto.",
   },
   {
     q: "Os recursos mudam conforme o plano?",
-    a: "Não. Todos os recursos e os usuários ilimitados estão em todas as faixas. O que muda é apenas o número de lojas que você contrata.",
+    a: "Não. Todos os recursos e os usuários ilimitados estão em todas as faixas. O que muda é o número de lojas que você contrata.",
   },
   {
     q: "Existe teste grátis?",
@@ -467,29 +328,292 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Quanto custa?",
-    a: "Depende do número de lojas e do período contratado (mensal, semestral ou anual). Solicite uma demonstração e receba uma proposta para a sua operação.",
+    a: "Depende do número de lojas e do período contratado. Solicite uma demonstração e receba uma proposta para a sua operação.",
+    hasDemoLink: true,
   },
 ];
 
-export const AUDY_DEMO_QA = [
-  {
-    prompt: "Funciona sem internet na loja?",
-    answer:
-      "Sim! O app carrega todas as tarefas do dia e permite preencher o checklist completo — inclusive tirando fotos — mesmo em subsolos ou câmaras sem sinal. Assim que o celular reconectar ao Wi-Fi ou 4G, tudo sincroniza automaticamente.",
-  },
-  {
-    prompt: "Monte um checklist para restaurante",
-    answer:
-      "Criei um modelo pronto de Abertura & Fechamento de Cozinha: 1) Câmara fria até 4 °C [Crítico], 2) Registro de gás fechado [Crítico], 3) Fogões e chapas desligados, 4) Bancadas higienizadas com foto obrigatória, 5) Descarte de resíduos. Quer que eu adicione controle de validade PVPS?",
-  },
-  {
-    prompt: "Como evita a auditoria de gaveta?",
-    answer:
-      "Com Geofencing GPS! Ao iniciar e salvar cada auditoria, o AuditaFácil cruza a coordenada do aparelho com o raio configurado da loja. Qualquer resposta enviada fora da unidade é marcada automaticamente como “Fora do perímetro” no relatório.",
-  },
-  {
-    prompt: "Quantos usuários posso cadastrar?",
-    answer:
-      "Usuários ilimitados em todos os planos! Você pode convidar donos, diretores, gerentes, auditores e toda a equipe de campo sem pagar nada a mais por usuário.",
-  },
+export interface AudyAnswer {
+  paragraphs: string[];
+  bullets?: string[];
+  source: string;
+  action?: {
+    type: "demo" | "whatsapp" | "section";
+    label: string;
+    href: string;
+  };
+}
+
+export const AUDY_SUGGESTIONS = [
+  "Como funciona a demonstração?",
+  "Como funciona o GPS anti-fraude?",
+  "Quais planos existem?",
+  "Sugerir checklist para restaurante",
 ];
+
+export function answerAudyQuestion(rawQuestion: string): AudyAnswer {
+  const q = rawQuestion
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  if (
+    q.includes("checklist") &&
+    (q.includes("restaurante") ||
+      q.includes("cozinha") ||
+      q.includes("bar") ||
+      q.includes("lanchonete"))
+  ) {
+    return {
+      paragraphs: [
+        "Posso te sugerir uma base real de **Abertura e Fechamento de Cozinha** usada no AuditaFácil:",
+      ],
+      bullets: [
+        "Temperatura de câmaras frias e freezers (item crítico com foto obrigatória)",
+        "Higienização de bancadas, coifa e utensílios antes do turno",
+        "Validade e etiquetagem PVPS de insumos abertos",
+        "Fechamento de registro de gás e desligamento de chapas (item crítico)",
+        "Retirada de lixo e controle de estoque de limpeza",
+      ],
+      source: "Audy · Modelos de Checklists por Segmento",
+      action: {
+        type: "demo",
+        label: "Ver rodando no meu restaurante",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("checklist") &&
+    (q.includes("supermercado") ||
+      q.includes("mercado") ||
+      q.includes("varejo") ||
+      q.includes("loja"))
+  ) {
+    return {
+      paragraphs: [
+        "Para **Supermercados e Varejo**, os checklists mais usados cobrem abertura, perecíveis e prevenção de perdas:",
+      ],
+      bullets: [
+        "Ronda de vencidos em laticínios, açougue e padaria (item crítico)",
+        "Temperatura de ilhas de congelados (-18 °C) e resfriados com foto",
+        "Conferência de etiquetas de preço e rupturas em gôndola",
+        "Limpeza de corredores, frente de caixa e sinalização de extintores",
+      ],
+      source: "Audy · Modelos para Supermercados e Varejo",
+      action: {
+        type: "demo",
+        label: "Ver demo para supermercados",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("checklist") &&
+    (q.includes("clinica") || q.includes("hospital") || q.includes("saude"))
+  ) {
+    return {
+      paragraphs: [
+        "Para **Clínicas e Saúde**, o foco é rastreabilidade sanitária e histórico imutável:",
+      ],
+      bullets: [
+        "Controle de temperatura da geladeira de vacinas (2 °C a 8 °C — crítico)",
+        "Nível dos coletores de perfurocortantes e descarte de resíduos",
+        "Esterilização de salas e validade de materiais",
+        "Higienização de recepção, banheiros e climatização",
+      ],
+      source: "Audy · Modelos para Clínicas",
+      action: {
+        type: "demo",
+        label: "Solicitar demonstração",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("gps") ||
+    q.includes("geofenc") ||
+    q.includes("fraude") ||
+    q.includes("gaveta") ||
+    q.includes("perimetro")
+  ) {
+    return {
+      paragraphs: [
+        "O AuditaFácil usa **geofencing** para garantir que a auditoria foi realmente feita dentro da unidade.",
+        "No momento da resposta, o app cruza o GPS do celular com o raio cadastrado da loja. Se o auditor estiver fora do raio, o relatório sinaliza automaticamente **“fora do perímetro”** — eliminando a auditoria de gaveta.",
+      ],
+      source: "Documentação · Veracidade Geográfica e GPS",
+      action: {
+        type: "section",
+        label: "Ver GPS na página",
+        href: "#recursos",
+      },
+    };
+  }
+
+  if (
+    q.includes("offline") ||
+    q.includes("internet") ||
+    q.includes("sinal") ||
+    q.includes("celular") ||
+    q.includes("trava") ||
+    q.includes("camera")
+  ) {
+    return {
+      paragraphs: [
+        "O app funciona **100% sem internet**. Ele baixa as tarefas do dia no celular e permite preencher todo o checklist com fotos mesmo em subsolos ou câmaras frias sem sinal.",
+        "Quando o aparelho volta ao Wi-Fi ou 4G, tudo sincroniza sozinho. Além disso, usamos **câmera própria leve** que comprime as fotos na hora para não travar celulares simples.",
+      ],
+      source: "Documentação · App de Campo Offline",
+      action: {
+        type: "demo",
+        label: "Solicitar demonstração",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("whatsapp") ||
+    q.includes("alerta") ||
+    q.includes("resumo") ||
+    q.includes("numero")
+  ) {
+    return {
+      paragraphs: [
+        "Você **não precisa conectar o seu número** de WhatsApp. Os avisos saem diretamente de uma conta comercial oficial do AuditaFácil.",
+        "Quando um item crítico é reprovado, o gerente certo recebe o relato com a foto **na hora**. Todo dia às 8h, a diretoria também recebe o resumo com a nota de cada unidade.",
+      ],
+      source: "Documentação · Alertas Críticos e Resumo Diário",
+      action: {
+        type: "demo",
+        label: "Ver isso na demonstração",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("plano") ||
+    q.includes("preco") ||
+    q.includes("valor") ||
+    q.includes("custa") ||
+    q.includes("usuario") ||
+    q.includes("loja")
+  ) {
+    return {
+      paragraphs: [
+        "Você contrata pelo **número de lojas**, com planos **mensal, semestral ou anual**. Todos os recursos e **usuários ilimitados** estão incluídos em todas as faixas — sem módulo cobrado à parte.",
+      ],
+      bullets: [
+        "Até 5 lojas (sob consulta)",
+        "De 6 a 10 lojas (sob consulta)",
+        "Mais de 10 lojas / redes e franquias (condições sob medida)",
+      ],
+      source: "Documentação · Planos e Limites",
+      action: {
+        type: "demo",
+        label: "Receber proposta para minhas lojas",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("demonstracao") ||
+    q.includes("demo") ||
+    q.includes("teste") ||
+    q.includes("trial") ||
+    q.includes("gratis")
+  ) {
+    return {
+      paragraphs: [
+        "Não trabalhamos com teste grátis solto — em vez disso, fazemos uma **demonstração gratuita e personalizada** com checklists do seu segmento para você ver o app e o painel funcionando na prática.",
+        "Basta preencher o formulário na página e nosso time retorna em até **1 dia útil**.",
+      ],
+      source: "Documentação · Demonstração Gratuita",
+      action: {
+        type: "demo",
+        label: "Solicitar demonstração grátis",
+        href: "#demo",
+      },
+    };
+  }
+
+  if (
+    q.includes("cancel") ||
+    q.includes("fidelidade") ||
+    q.includes("dado") ||
+    q.includes("export") ||
+    q.includes("seguranca") ||
+    q.includes("imutavel")
+  ) {
+    return {
+      paragraphs: [
+        "No plano mensal **não há fidelidade** (apenas aviso prévio de 30 dias). Seus dados ficam isolados por empresa em **servidores no Brasil** e você pode exportar históricos e relatórios em PDF, Excel e CSV a qualquer momento.",
+        "Toda auditoria concluída vira documento **somente leitura** (histórico imutável), pronto para Vigilância Sanitária, ISO ou franquias.",
+      ],
+      source: "Documentação · Segurança e Contratação",
+      action: {
+        type: "section",
+        label: "Ver regras de segurança",
+        href: "#seguranca",
+      },
+    };
+  }
+
+  if (
+    q.includes("5w2h") ||
+    q.includes("kanban") ||
+    q.includes("acao") ||
+    q.includes("sla") ||
+    q.includes("nao conformidade")
+  ) {
+    return {
+      paragraphs: [
+        "Toda não conformidade pode virar imediatamente um **plano de ação 5W2H** com responsável, prazo e controle de SLA.",
+        "Você acompanha tudo num **Kanban visual** (*A fazer → Fazendo → Feito*) onde o cartão muda de cor conforme o prazo se aproxima do vencimento.",
+      ],
+      source: "Documentação · Plano de Ação 5W2H",
+      action: {
+        type: "section",
+        label: "Ver Kanban na página",
+        href: "#recursos",
+      },
+    };
+  }
+
+  if (q.includes("revend") || q.includes("parceir")) {
+    return {
+      paragraphs: [
+        "Temos um programa dedicado para quem atende **varejo, restaurantes, supermercados ou franquias** e quer levar o AuditaFácil para sua carteira de clientes.",
+      ],
+      source: "Documentação · Programa de Revendas",
+      action: {
+        type: "whatsapp",
+        label: "Falar sobre revenda no WhatsApp",
+        href: buildWhatsAppUrl(
+          "Olá! Conversei com o Audy no site e quero saber sobre o programa de revenda do AuditaFácil.AI."
+        ),
+      },
+    };
+  }
+
+  return {
+    paragraphs: [
+      "O **AuditaFácil.AI** reúne checklists com foto e GPS (mesmo sem internet), alertas críticos no WhatsApp, planos de ação 5W2H em Kanban e painel de conformidade para todas as suas lojas — com **usuários ilimitados**.",
+      "Quer que eu te sugira um checklist para o seu segmento ou prefere agendar uma demonstração rápida com nosso time?",
+    ],
+    source: "Documentação Oficial · AuditaFácil.AI",
+    action: {
+      type: "whatsapp",
+      label: "Falar com Vendas no WhatsApp",
+      href: buildWhatsAppUrl(
+        `Olá! Estava falando com o Audy no site sobre: "${rawQuestion.slice(0, 140)}" e quero saber mais.`
+      ),
+    },
+  };
+}
