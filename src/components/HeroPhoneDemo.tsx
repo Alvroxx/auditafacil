@@ -239,8 +239,6 @@ export function HeroPhoneDemo({
     sheenY.set(20);
   };
 
-  const alertActive = stage === 1 && critFailed.length > 0;
-
   return (
     <div className="hero__demo" id="experimente">
       <div className="demo-head">
@@ -272,63 +270,13 @@ export function HeroPhoneDemo({
         </div>
       </div>
 
-      {/* Palco 3D com o EXATO iPhone 14 Pro + Ilha Dinâmica viva + Satélites de telemetria */}
+      {/* Palco 3D limpo com o EXATO iPhone 14 Pro + Ilha Dinâmica viva */}
       <div
         className="phone-stage"
         onMouseMove={handleStageMouseMove}
         onMouseLeave={handleStageMouseLeave}
       >
-        {/* Satélite 1: GPS */}
-        <motion.div
-          className="phone-sat phone-sat--tl"
-          aria-hidden="true"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <span className="phone-sat__dot phone-sat__dot--ok" />
-          GPS validado · 12 m
-        </motion.div>
-
-        {/* Satélite 2: WhatsApp (reage ao alerta crítico!) */}
-        <motion.div
-          className={`phone-sat phone-sat--mr${
-            alertActive ? " phone-sat--alert" : ""
-          }`}
-          aria-hidden="true"
-          animate={
-            alertActive
-              ? { y: [0, -4, 0], scale: [1, 1.06, 1] }
-              : { y: [0, 6, 0] }
-          }
-          transition={{
-            duration: alertActive ? 1.4 : 4.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <span
-            className={`phone-sat__dot ${
-              alertActive ? "phone-sat__dot--bad" : "phone-sat__dot--wa"
-            }`}
-          />
-          {alertActive ? "⚠ Alerta enviado agora" : "WhatsApp · 0,4s"}
-        </motion.div>
-
-        {/* Satélite 3: Modo offline */}
-        <motion.div
-          className="phone-sat phone-sat--bl"
-          aria-hidden="true"
-          animate={{ y: [0, 5, 0] }}
-          transition={{
-            duration: 5.1,
-            delay: 0.6,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <span className="phone-sat__dot phone-sat__dot--blue" />
-          100% Offline-first
-        </motion.div>
+        <span className="phone-pedestal" aria-hidden="true" />
 
         {/* EXACT iPhone 14 Pro com Dynamic Island viva */}
         <motion.div

@@ -480,13 +480,7 @@ export function AuditaFacilLanding() {
       <main id="conteudo">
         {/* ABERTURA: título de resultado + simulação no iPhone 14 Pro vivo */}
         <section className="hero" id="topo">
-          <div className="hero__bg-grid" aria-hidden="true" />
-          <motion.div
-            className="hero__bg-glow"
-            aria-hidden="true"
-            animate={{ scale: [1, 1.07, 1], opacity: [0.85, 1, 0.85] }}
-            transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <div className="hero__blueprint" aria-hidden="true" />
           <div className="wrap hero__grid">
             <div className="hero__copy">
               <p className="kicker">O dono ausente. O olhar sempre presente.</p>
@@ -582,6 +576,7 @@ export function AuditaFacilLanding() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
+              <span className="sec__eyebrow">01 · Diagnóstico Operacional</span>
               <h2 className="sec__title">
                 Papel, planilha e grupo de WhatsApp não mostram o que aconteceu
                 na loja
@@ -595,7 +590,7 @@ export function AuditaFacilLanding() {
               {PAIN_ITEMS.map((item, idx) => (
                 <motion.div
                   key={item.title}
-                  className="pain__item pain__item--animated"
+                  className="pain__item"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -605,15 +600,18 @@ export function AuditaFacilLanding() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <h3>{item.title}</h3>
+                  <div className="pain__head">
+                    <span className="pain__num">0{idx + 1}</span>
+                    <h3>{item.title}</h3>
+                  </div>
                   <p className="pain__old">{item.problem}</p>
                   <motion.p
                     className="pain__fix-bar"
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: -10 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.4 }}
                     transition={{
-                      duration: 0.45,
+                      duration: 0.42,
                       delay: 0.14 + idx * 0.08,
                       ease: [0.22, 1, 0.36, 1],
                     }}
@@ -626,18 +624,18 @@ export function AuditaFacilLanding() {
           </div>
         </section>
 
-        {/* COMO FUNCIONA + LINHA DO TEMPO ANIMADA + IMAC 3D */}
+        {/* COMO FUNCIONA + LINHA DO TEMPO ANIMADA + IMAC 3D EM PALCO AZUL GELO */}
         <section className="sec" id="como-funciona">
           <div className="wrap">
-            <motion.h2
-              className="sec__title"
+            <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.5 }}
             >
-              Três passos para ter controle real
-            </motion.h2>
+              <span className="sec__eyebrow">02 · Fluxo de Operação</span>
+              <h2 className="sec__title">Três passos para ter controle real</h2>
+            </motion.div>
             <ol className="timeline">
               <span className="timeline__track" aria-hidden="true">
                 <motion.span
@@ -650,17 +648,20 @@ export function AuditaFacilLanding() {
               </span>
               {[
                 {
-                  n: "1",
+                  n: "01",
+                  meta: "Setup & Perímetro",
                   title: "Configure",
                   desc: "Cadastre as unidades, defina o raio de cada loja e monte seus checklists ou parta de um modelo.",
                 },
                 {
-                  n: "2",
+                  n: "02",
+                  meta: "Campo · App Offline",
                   title: "Execute",
                   desc: "A equipe recebe as tarefas do dia no celular e faz o checklist na loja, com foto e GPS.",
                 },
                 {
-                  n: "3",
+                  n: "03",
+                  meta: "Gestão & Alertas",
                   title: "Decida",
                   desc: "Alertas na hora, resumo às 8h, planos de ação andando e a saúde de cada unidade no painel.",
                 },
@@ -679,7 +680,7 @@ export function AuditaFacilLanding() {
                   <motion.span
                     className="timeline__n"
                     aria-hidden="true"
-                    initial={{ scale: 0.7 }}
+                    initial={{ scale: 0.78 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{
@@ -691,6 +692,7 @@ export function AuditaFacilLanding() {
                   >
                     {step.n}
                   </motion.span>
+                  <span className="timeline__meta">{step.meta}</span>
                   <h3>{step.title}</h3>
                   <p>{step.desc}</p>
                 </motion.li>
@@ -707,8 +709,8 @@ export function AuditaFacilLanding() {
         {/* AUDY SHOWCASE 3D INTERATIVO */}
         <AudyShowcaseSection onOpenAudy={() => setAudyOpen(true)} />
 
-        {/* PARA QUEM */}
-        <section className="sec" id="para-quem">
+        {/* PARA QUEM (Superfície Azul Gelo Suave) */}
+        <section className="sec sec--ice" id="para-quem">
           <div className="wrap who">
             <motion.div
               className="who__intro"
@@ -717,6 +719,7 @@ export function AuditaFacilLanding() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5 }}
             >
+              <span className="sec__eyebrow">05 · Perfis e Segmentos</span>
               <h2 className="sec__title">Não é só para grandes empresas</h2>
               <p className="sec__lead">
                 Se você tem processos e tem equipe, o AuditaFácil resolve. Do
@@ -745,7 +748,7 @@ export function AuditaFacilLanding() {
               </ul>
             </motion.div>
 
-            <div className="who__tabs">
+            <div className="who__panel-card">
               <div
                 className="tabs"
                 role="tablist"
@@ -792,18 +795,29 @@ export function AuditaFacilLanding() {
           </div>
         </section>
 
-        {/* SEGURANÇA */}
-        <section className="sec sec--tint" id="seguranca">
-          <div className="wrap rules rules--solo">
-            <motion.h3
-              className="rules__title"
-              initial={{ opacity: 0, y: 16 }}
+        {/* SEGURANÇA — CAPÍTULO ARQUITETÔNICO EM MIDNIGHT NAVY */}
+        <section className="sec sec--midnight" id="seguranca">
+          <div className="wrap rules">
+            <motion.div
+              className="rules__intro"
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.48 }}
             >
-              Três regras que não se negociam
-            </motion.h3>
+              <span className="sec__eyebrow">06 · Governança & Integridade</span>
+              <h2 className="sec__title">Três regras que não se negociam</h2>
+              <p>
+                Arquitetura pensada para auditoria real: dados isolados por
+                empresa, prova geográfica e registro inalterável.
+              </p>
+              <ul className="rules__badges" aria-label="Padrões técnicos">
+                <li>Servidores no Brasil</li>
+                <li>Registro Somente Leitura</li>
+                <li>GPS Antifraude</li>
+              </ul>
+            </motion.div>
+
             <ul className="rules__list">
               {[
                 {
@@ -844,7 +858,7 @@ export function AuditaFacilLanding() {
                   viewport={{ once: true, amount: 0.35 }}
                   transition={{ duration: 0.44, delay: idx * 0.1 }}
                 >
-                  {rule.icon}
+                  <span className="rules__icon-box">{rule.icon}</span>
                   <div>
                     <h3>{rule.title}</h3>
                     <p>{rule.desc}</p>
@@ -862,6 +876,7 @@ export function AuditaFacilLanding() {
         <section className="sec sec--tint" id="faq">
           <div className="wrap faq-wrap">
             <div className="faq-wrap__head">
+              <span className="sec__eyebrow">08 · Dúvidas Comuns</span>
               <h2 className="sec__title">Perguntas frequentes</h2>
               <p className="sec__lead">
                 Não achou a sua?{" "}
@@ -936,20 +951,9 @@ export function AuditaFacilLanding() {
           </div>
         </section>
 
-        {/* FECHAMENTO: a única faixa azul, com o formulário de demonstração */}
+        {/* FECHAMENTO: SAFIRA ARQUITETÔNICO PROFUNDO + GRID BLUEPRINT (ZERO BLOBS ROSA) */}
         <section className="final" id="demo" ref={demoSectionRef}>
-          <motion.span
-            className="final__orb final__orb--1"
-            aria-hidden="true"
-            animate={{ scale: [1, 1.12, 1], x: [0, 18, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.span
-            className="final__orb final__orb--2"
-            aria-hidden="true"
-            animate={{ scale: [1, 1.1, 1], y: [0, -16, 0] }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          />
+          <div className="final__blueprint" aria-hidden="true" />
 
           <div className="wrap final__grid">
             <motion.div

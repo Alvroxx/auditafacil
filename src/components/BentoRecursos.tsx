@@ -116,6 +116,7 @@ export function BentoRecursos() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
+          <span className="sec__eyebrow">03 · Plataforma Completa</span>
           <h2 className="sec__title">
             Do campo à decisão, sem planilha no meio
           </h2>

@@ -46,6 +46,7 @@ export function RoiPlanosSection({
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
+          <span className="sec__eyebrow">07 · Planos e Escala</span>
           <h2 className="sec__title">
             Todos os recursos, em qualquer tamanho de rede
           </h2>
@@ -56,7 +57,7 @@ export function RoiPlanosSection({
           </p>
         </motion.div>
 
-        {/* Simulador enxuto de escala operacional */}
+        {/* Simulador bicolor (Controles em branco sobre Azul Gelo + Leitura executiva em Midnight Navy) */}
         <motion.div
           className="roi-box"
           aria-label="Simulador de escala operacional"
@@ -110,45 +111,46 @@ export function RoiPlanosSection({
               </div>
             </div>
 
-            <div className="roi-results">
-              <div className="roi-stat">
-                <small>Auditorias padronizadas / mês</small>
-                <motion.b
-                  key={monthlyAudits}
-                  initial={{ opacity: 0.6, y: -3 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  {monthlyAudits.toLocaleString("pt-BR")}
-                </motion.b>
-                <span>com foto, GPS e histórico imutável</span>
-              </div>
-              <div className="roi-stat">
-                <small>Tempo de gestão poupado / mês</small>
-                <motion.b
-                  key={hoursSavedMonth}
-                  initial={{ opacity: 0.6, y: -3 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  ~{hoursSavedMonth.toLocaleString("pt-BR")} h
-                </motion.b>
-                <span>sem consolidar planilhas nem cobrar em grupos</span>
+            <div className="roi-panel-dark">
+              <div className="roi-results">
+                <div className="roi-stat">
+                  <small>Auditorias / mês</small>
+                  <motion.b
+                    key={monthlyAudits}
+                    initial={{ opacity: 0.6, y: -3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    {monthlyAudits.toLocaleString("pt-BR")}
+                  </motion.b>
+                  <span>com foto, GPS e histórico imutável</span>
+                </div>
+                <div className="roi-stat">
+                  <small>Horas poupadas / mês</small>
+                  <motion.b
+                    key={hoursSavedMonth}
+                    initial={{ opacity: 0.6, y: -3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.16 }}
+                  >
+                    ~{hoursSavedMonth.toLocaleString("pt-BR")} h
+                  </motion.b>
+                  <span>sem consolidar planilhas nem cobrar em grupos</span>
+                </div>
               </div>
               <div className="roi-foot">
                 <p className="roi-foot__rec">
                   Faixa indicada: <b>{recommendedTier.title}</b> · usuários
-                  ilimitados inclusos
+                  ilimitados
                 </p>
                 <motion.button
                   type="button"
-                  className="btn btn--blue btn--sm"
-                  whileHover={{ scale: 1.03 }}
+                  className="btn btn--white btn--sm"
+                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={handleRoiCta}
                 >
-                  Receber proposta para {stores}{" "}
-                  {stores === 1 ? "loja" : "lojas"} →
+                  Proposta para {stores} {stores === 1 ? "loja" : "lojas"} →
                 </motion.button>
               </div>
             </div>

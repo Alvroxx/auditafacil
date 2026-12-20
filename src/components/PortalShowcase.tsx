@@ -68,105 +68,111 @@ export function PortalShowcase() {
   return (
     <>
       <div className="showcase" ref={stageRef}>
-        <div
-          className="tabs showcase__tabs"
-          role="tablist"
-          aria-label="Telas do portal"
-        >
-          {PORTAL_TABS.map((tab, idx) => {
-            const isSelected = idx === activeIdx;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={tab.tabId}
-                aria-controls={tab.panelId}
-                aria-selected={isSelected}
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => setActiveIdx(idx)}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="portal-tab-pill"
-                    className="tab-pill-bg"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                  />
-                )}
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="imac-stage">
-          <motion.figure
-            className="imac"
-            style={{
-              rotateX: imacRotateX,
-              scale: imacScale,
-              y: imacY,
-            }}
+        <div className="showcase__frame">
+          <span className="showcase__corner showcase__corner--tl" aria-hidden="true">+</span>
+          <span className="showcase__corner showcase__corner--tr" aria-hidden="true">+</span>
+          <span className="showcase__corner showcase__corner--bl" aria-hidden="true">+</span>
+          <span className="showcase__corner showcase__corner--br" aria-hidden="true">+</span>
+          <div
+            className="tabs showcase__tabs"
+            role="tablist"
+            aria-label="Telas do portal"
           >
-            <div className="imac__display">
-              <div
-                className="imac__glass"
-                onClick={() => setZoomOpen(true)}
-                role="button"
-                tabIndex={0}
-                aria-label={`Ampliar tela ${activeTab.label} do portal`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setZoomOpen(true);
-                  }
-                }}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeTab.id}
-                    role="tabpanel"
-                    id={activeTab.panelId}
-                    aria-labelledby={activeTab.tabId}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.985 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={assetPath(activeTab.image)}
-                      alt={activeTab.alt}
-                      width={1440}
-                      height={900}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                <motion.button
+            {PORTAL_TABS.map((tab, idx) => {
+              const isSelected = idx === activeIdx;
+              return (
+                <button
+                  key={tab.id}
                   type="button"
-                  className="imac__zoom-pill"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.96 }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setZoomOpen(true);
+                  role="tab"
+                  id={tab.tabId}
+                  aria-controls={tab.panelId}
+                  aria-selected={isSelected}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveIdx(idx)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="portal-tab-pill"
+                      className="tab-pill-bg"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    />
+                  )}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="imac-stage">
+            <motion.figure
+              className="imac"
+              style={{
+                rotateX: imacRotateX,
+                scale: imacScale,
+                y: imacY,
+              }}
+            >
+              <div className="imac__display">
+                <div
+                  className="imac__glass"
+                  onClick={() => setZoomOpen(true)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Ampliar tela ${activeTab.label} do portal`}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setZoomOpen(true);
+                    }
                   }}
                 >
-                  ⤢ Ampliar tela
-                </motion.button>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeTab.id}
+                      role="tabpanel"
+                      id={activeTab.panelId}
+                      aria-labelledby={activeTab.tabId}
+                      initial={{ opacity: 0, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.985 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={assetPath(activeTab.image)}
+                        alt={activeTab.alt}
+                        width={1440}
+                        height={900}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <motion.button
+                    type="button"
+                    className="imac__zoom-pill"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setZoomOpen(true);
+                    }}
+                  >
+                    ⤢ Ampliar tela
+                  </motion.button>
+                </div>
+                <div className="imac__chin" aria-hidden="true" />
               </div>
-              <div className="imac__chin" aria-hidden="true" />
-            </div>
-            <div className="imac__stand" aria-hidden="true" />
-            <div className="imac__foot" aria-hidden="true" />
-            <figcaption>
-              <b>{activeTab.captionTitle}</b> {activeTab.captionText}
-            </figcaption>
-          </motion.figure>
+              <div className="imac__stand" aria-hidden="true" />
+              <div className="imac__foot" aria-hidden="true" />
+              <figcaption>
+                <b>{activeTab.captionTitle}</b> {activeTab.captionText}
+              </figcaption>
+            </motion.figure>
+          </div>
         </div>
 
         {/* Barra mid-funnel discreta para converter quem acabou de ver o portal */}

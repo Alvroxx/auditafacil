@@ -19,8 +19,8 @@ export function AudyShowcaseSection({
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    mx.set(px * 18);
-    my.set(-py * 16);
+    mx.set(px * 16);
+    my.set(-py * 14);
   };
 
   const handleLeave = () => {
@@ -45,18 +45,56 @@ export function AudyShowcaseSection({
               onOpenAudy();
             }
           }}
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="audy__orbit" aria-hidden="true" />
-          <span className="audy__orbit audy__orbit--inner" aria-hidden="true" />
+          {/* Mostrador circular de precisão em tons de azul */}
+          <svg
+            className="audy__dial"
+            viewBox="0 0 400 400"
+            aria-hidden="true"
+          >
+            <circle
+              cx="200"
+              cy="200"
+              r="194"
+              fill="none"
+              stroke="#C9D8F7"
+              strokeWidth="1"
+              strokeDasharray="3 9"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="176"
+              fill="none"
+              stroke="#DCE6FA"
+              strokeWidth="1"
+            />
+            <path
+              d="M200 6 A194 194 0 0 1 394 200"
+              fill="none"
+              stroke="#2C5BE0"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M200 394 A194 194 0 0 1 6 200"
+              fill="none"
+              stroke="#12296B"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              opacity="0.45"
+            />
+          </svg>
+
           <motion.span
             className="audy__glow"
             aria-hidden="true"
-            animate={{ scale: [1, 1.04, 1] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ scale: [1, 1.03, 1] }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
           />
           <span className="audy__mono">Audy</span>
 
@@ -68,7 +106,7 @@ export function AudyShowcaseSection({
               rotateY,
               transformStyle: "preserve-3d",
             }}
-            animate={{ y: [0, -10, 0] }}
+            animate={{ y: [0, -8, 0] }}
             transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,42 +120,6 @@ export function AudyShowcaseSection({
               decoding="async"
             />
           </motion.div>
-
-          {/* Chips orbitais sutis */}
-          <motion.span
-            className="audy__chip audy__chip--1"
-            aria-hidden="true"
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            ✦ Tira dúvidas 24/7
-          </motion.span>
-          <motion.span
-            className="audy__chip audy__chip--2"
-            aria-hidden="true"
-            animate={{ y: [0, 6, 0] }}
-            transition={{
-              duration: 4.4,
-              delay: 0.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            📋 Monta checklists
-          </motion.span>
-          <motion.span
-            className="audy__chip audy__chip--3"
-            aria-hidden="true"
-            animate={{ y: [0, -5, 0] }}
-            transition={{
-              duration: 4,
-              delay: 0.9,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            Clique para conversar
-          </motion.span>
         </motion.div>
 
         <motion.div
@@ -127,7 +129,7 @@ export function AudyShowcaseSection({
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="kicker kicker--blue">Conheça o Audy</p>
+          <span className="sec__eyebrow">04 · Copiloto Integrado</span>
           <h2 className="sec__title">O copiloto de IA do AuditaFácil</h2>
           <p className="sec__lead">
             O Audy trabalha junto com a sua equipe: tira dúvidas, ajuda a montar
@@ -160,8 +162,8 @@ export function AudyShowcaseSection({
           <motion.button
             className="btn btn--blue"
             type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
             onClick={onOpenAudy}
           >
             Fale com o Audy
