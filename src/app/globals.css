@@ -750,27 +750,59 @@ button,input,select,textarea{font:inherit;color:inherit}
 .audy__chip--3{bottom:6%;right:-4%;background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (max-width:640px){.audy__chip{display:none}}
 
-/* Mascote Audy Vivo que acompanha o scroll e aponta para as seções */
-.audy-guide{position:fixed;left:max(1rem,env(safe-area-inset-left,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:.65rem;pointer-events:none}
-.audy-guide__bot{position:relative;width:74px;height:74px;border:0;padding:0;background:transparent;cursor:pointer;pointer-events:auto;flex:none;display:grid;place-items:center}
-.audy-guide__halo{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,rgba(21,48,232,.28) 0%,rgba(61,85,255,.08) 65%,transparent 100%);animation:pulse-soft 2.6s ease-in-out infinite}
-.audy-guide__ring{position:absolute;inset:2px;border-radius:50%;border:2px solid rgba(21,48,232,.22);background:rgba(255,255,255,.92);box-shadow:0 14px 32px -12px rgba(6,16,63,.45)}
-.audy-guide__img{position:relative;z-index:2;width:68px;height:68px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(6,16,63,.28))}
-.audy-guide__status{position:absolute;right:4px;bottom:4px;z-index:3;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2.5px solid #fff;box-shadow:0 0 0 2px rgba(34,197,94,.2)}
-.audy-guide__bubble{position:relative;pointer-events:auto;max-width:265px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border:1px solid #D5DCF5;border-radius:16px 16px 16px 4px;padding:.65rem .85rem .65rem .85rem;box-shadow:0 20px 44px -20px rgba(6,16,63,.42);color:var(--ink);font-size:.81rem;line-height:1.4}
-.audy-guide__head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem}
-.audy-guide__tag{display:inline-flex;align-items:center;gap:.3rem;font:700 .7rem var(--display);color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
-.audy-guide__close{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;padding:0 2px}
-.audy-guide__close:hover{color:var(--ink)}
-.audy-guide__text{margin:0;color:var(--ink);font-weight:500}
-.audy-guide__cta{display:inline-flex;align-items:center;gap:.3rem;margin-top:.45rem;padding:0;background:none;border:0;color:var(--blue);font:700 .76rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.audy-guide__cta:hover{color:var(--blue-deep)}
+/* Mascote Audy Narrador Lateral (sem cara de notificação — balão de fala real) */
+.audy-narrator{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;pointer-events:none}
+.audy-speech{position:relative;pointer-events:auto;width:min(258px,calc(100vw - 110px));background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border:1px solid #D5DCF5;border-radius:18px 18px 18px 6px;padding:.75rem 1.85rem .75rem .9rem;box-shadow:0 22px 46px -22px rgba(6,16,63,.34),0 2px 6px rgba(6,16,63,.06);color:var(--ink)}
+.audy-speech__hide{position:absolute;top:6px;right:8px;width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:var(--muted);font:700 .78rem/1 var(--body);cursor:pointer;display:grid;place-items:center;transition:background-color .15s,color .15s}
+.audy-speech__hide:hover{background:#EEF1FB;color:var(--ink)}
+.audy-speech__line{margin:0;font-size:.82rem;line-height:1.48;color:var(--ink);font-weight:500;min-height:3.6em}
+.audy-speech__cursor{display:inline-block;width:2px;height:.95em;margin-left:2px;vertical-align:-2px;background:var(--blue);border-radius:2px;animation:blink-cursor .75s steps(1) infinite}
+.audy-speech__tail{position:absolute;left:24px;bottom:-7px;width:12px;height:12px;background:rgba(255,255,255,.97);border-right:1px solid #D5DCF5;border-bottom:1px solid #D5DCF5;transform:rotate(45deg)}
+.audy-narrator__bot{position:relative;width:82px;height:82px;border:0;padding:0;background:transparent;cursor:pointer;pointer-events:auto;display:grid;place-items:center}
+.audy-narrator__shadow{position:absolute;bottom:2px;width:48px;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(6,16,63,.28) 0%,transparent 70%);filter:blur(2px)}
+.audy-narrator__img{position:relative;z-index:2;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(6,16,63,.24))}
 @media (max-width:900px){
-  .audy-guide{left:12px;bottom:14px}
-  .audy-guide__bot{width:56px;height:56px}
-  .audy-guide__img{width:52px;height:52px}
-  .audy-guide__bubble{display:none}
+  .audy-narrator{left:10px;bottom:14px}
+  .audy-narrator__bot{width:62px;height:62px}
+  .audy-narrator__img{width:62px;height:62px}
+  .audy-speech{display:none}
 }
+
+/* Hero cinético palavra-por-palavra */
+.kinetic-h1{font-weight:650;font-size:clamp(2.2rem,3.7vw,3.3rem);line-height:1.06;letter-spacing:-.035em;margin-bottom:1.35rem}
+.kinetic-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.kinetic-word{display:inline-block}
+
+/* Faixa editorial cinética (Marquee) */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#FFFFFF;padding-block:.72rem;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:clamp(2rem,8vw,7rem);z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,#FFFFFF 0%,transparent 100%)}
+.ticker::after{right:0;background:linear-gradient(270deg,#FFFFFF 0%,transparent 100%)}
+.ticker__track{display:flex;align-items:center;gap:2.2rem;width:max-content;animation:marquee-scroll 34s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__item{display:inline-flex;align-items:center;gap:.55rem;font:600 .84rem var(--body);color:var(--muted);white-space:nowrap}
+.ticker__dot{width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.7;flex:none}
+
+/* Problema: transformação Antes → Depois animada */
+.pain__item--animated{position:relative;transition:transform .2s ease}
+.pain__item--animated:hover{transform:translateY(-2px)}
+.pain__old{position:relative;color:var(--muted);max-width:34rem}
+.pain__fix-bar{margin-top:.75rem;padding:.55rem .8rem;border-radius:10px;background:#EEFBF3;border-left:3px solid var(--ok);color:var(--ink)!important;font-weight:600;font-size:.94rem}
+.pain__fix-bar::before{content:"✓ ";color:var(--ok);font-weight:800}
+
+/* GPS pulso verde adicional */
+.geo__pin-ok-pulse{transform-origin:205px 105px;animation:geo-bad-ping 2.6s ease-out infinite}
+
+/* FAQ Accordion animado (Framer Motion) */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-trigger{width:100%;border:0;background:none;text-align:left;cursor:pointer;padding:1.1rem 0;font:600 1.02rem/1.4 var(--display);letter-spacing:-.01em;display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:48px;color:var(--ink)}
+.faq-trigger:hover{color:var(--blue)}
+.faq-icon{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;border:1.5px solid var(--line);color:var(--blue);font:500 1.3rem/1 var(--body);transition:background-color .2s,border-color .2s,color .2s}
+.faq-trigger[aria-expanded="true"] .faq-icon{background:var(--blue);border-color:var(--blue);color:#fff}
+.faq-body{overflow:hidden}
+.faq-body p{padding:0 2.5rem 1.25rem 0;color:var(--muted)}
+.faq-body a{color:var(--blue);font-weight:600}
 
 /* Seção Final Azul: brilho sutil de profundidade */
 .final{position:relative;overflow:hidden}
@@ -789,4 +821,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes pdf-scan{0%,100%{transform:translateY(-24px);opacity:0}15%,85%{opacity:1}50%{transform:translateY(112px)}}
 @keyframes orbit-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes orbit-ccw{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes blink-cursor{0%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 

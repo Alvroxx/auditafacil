@@ -31,6 +31,7 @@ interface CountUpProps {
   target: number;
   prefix?: string;
   suffix?: string;
+  decimals?: number;
   durationMs?: number;
 }
 
@@ -38,6 +39,7 @@ export function CountUpStat({
   target,
   prefix = "",
   suffix = "",
+  decimals = 0,
   durationMs = 1200,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -51,21 +53,57 @@ export function CountUpStat({
     const tick = (now: number) => {
       const elapsed = now - start;
       const p = Math.min(1, elapsed / durationMs);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - p, 3);
-      setVal(Math.round(target * eased));
+      setVal(target * eased);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, target, durationMs]);
 
+  const current = inView ? val : target;
+  const formatted =
+    decimals > 0
+      ? current.toFixed(decimals).replace(".", ",")
+      : Math.round(current).toLocaleString("pt-BR");
+
   return (
     <span ref={ref} className="num">
       {prefix}
-      {(inView ? val : target).toLocaleString("pt-BR")}
+      {formatted}
       {suffix}
     </span>
+  );
+}
+
+interface KineticHeadlineProps {
+  text: string;
+}
+
+export function KineticHeadline({ text }: KineticHeadlineProps) {
+  const words = text.split(" ");
+  return (
+    <h1 className="kinetic-h1" aria-label={text}>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`}>
+          <span className="kinetic-word-mask">
+            <motion.span
+              className="kinetic-word"
+              initial={{ y: "105%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{
+                duration: 0.56,
+                delay: 0.06 + idx * 0.045,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {word}
+            </motion.span>
+          </span>
+          {idx < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </h1>
   );
 }
 
@@ -82,27 +120,40 @@ export function SpotlightCard({
 }: SpotlightCardProps) {
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 220, damping: 24 });
+  const rotateY = useSpring(tiltY, { stiffness: 220, damping: 24 });
 
-  const background = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(21, 48, 232, 0.065), transparent 72%)`;
+  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(21, 48, 232, 0.075), transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    mouseX.set(x);
+    mouseY.set(y);
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    tiltY.set(px * 4.5);
+    tiltX.set(-py * 4.5);
   };
 
   const handleMouseLeave = () => {
     mouseX.set(-300);
     mouseY.set(-300);
+    tiltX.set(0);
+    tiltY.set(0);
   };
 
   return (
     <motion.article
       className={`card card--spotlight ${className}`.trim()}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      initial={{ opacity: 0, y: 28, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.52, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >

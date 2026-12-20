@@ -5,6 +5,7 @@ import {
   AnimatePresence,
   motion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { PORTAL_TABS, buildWhatsAppUrl } from "@/data/auditafacil";
@@ -20,10 +21,13 @@ export function PortalShowcase() {
     offset: ["start end", "center center"],
   });
 
-  // Apple-style subtle 3D scroll unfold for the iMac display
-  const imacRotateX = useTransform(scrollYProgress, [0, 1], [11, 0]);
-  const imacScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
-  const imacY = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  // Dramatic Apple-keynote 3D perspective unfold linked smoothly to scroll
+  const rawRotateX = useTransform(scrollYProgress, [0, 1], [19, 0]);
+  const rawScale = useTransform(scrollYProgress, [0, 1], [0.89, 1]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [44, 0]);
+  const imacRotateX = useSpring(rawRotateX, { stiffness: 140, damping: 24 });
+  const imacScale = useSpring(rawScale, { stiffness: 140, damping: 24 });
+  const imacY = useSpring(rawY, { stiffness: 140, damping: 24 });
 
   const activeTab = PORTAL_TABS[activeIdx];
 
@@ -125,10 +129,10 @@ export function PortalShowcase() {
                     role="tabpanel"
                     id={activeTab.panelId}
                     aria-labelledby={activeTab.tabId}
-                    initial={{ opacity: 0, scale: 1.015 }}
+                    initial={{ opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    exit={{ opacity: 0, scale: 0.985 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -168,10 +172,10 @@ export function PortalShowcase() {
         {/* Barra mid-funnel discreta para converter quem acabou de ver o portal */}
         <motion.div
           className="mid-cta"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mid-cta__txt">
             <b>Quer ver esse painel com os checklists do seu segmento?</b>

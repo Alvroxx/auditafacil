@@ -14,8 +14,12 @@ import { AudyGuide } from "./AudyGuide";
 import { AudyShowcaseSection } from "./AudyShowcaseSection";
 import { AudyWidget } from "./AudyWidget";
 import { BentoRecursos } from "./BentoRecursos";
-import { HeroPhoneDemo, type DemoTelemetryEvent } from "./HeroPhoneDemo";
-import { CountUpStat, ScrollProgressRibbon } from "./MotionPrimitives";
+import { HeroPhoneDemo } from "./HeroPhoneDemo";
+import {
+  CountUpStat,
+  KineticHeadline,
+  ScrollProgressRibbon,
+} from "./MotionPrimitives";
 import { PortalShowcase } from "./PortalShowcase";
 import { RoiPlanosSection } from "./RoiPlanosSection";
 
@@ -164,6 +168,17 @@ const PAIN_ITEMS = [
   },
 ];
 
+const TICKER_ITEMS = [
+  "Checklists com foto e GPS",
+  "Alertas críticos no WhatsApp",
+  "App 100% offline",
+  "Planos de ação 5W2H + Kanban",
+  "Histórico imutável para Vigilância",
+  "Usuários ilimitados em todos os planos",
+  "Servidores no Brasil",
+  "Resumo diário às 8h",
+];
+
 interface FormState {
   name: string;
   email: string;
@@ -187,9 +202,8 @@ export function AuditaFacilLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("topo");
   const [roleTabIdx, setRoleTabIdx] = useState(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [audyOpen, setAudyOpen] = useState(false);
-  const [demoEvent, setDemoEvent] = useState<DemoTelemetryEvent | null>(null);
-  const [phoneExampleTrigger, setPhoneExampleTrigger] = useState(0);
 
   const [form, setForm] = useState<FormState>({
     name: "",
@@ -476,7 +490,7 @@ export function AuditaFacilLanding() {
           <div className="wrap hero__grid">
             <div className="hero__copy">
               <p className="kicker">O dono ausente. O olhar sempre presente.</p>
-              <h1>Saiba como está cada loja, sem precisar estar lá.</h1>
+              <KineticHeadline text="Saiba como está cada loja, sem precisar estar lá." />
               <p className="hero__lead">
                 Checklists com foto e GPS, alertas críticos no WhatsApp e planos
                 de ação para restaurantes, supermercados e redes.
@@ -510,8 +524,6 @@ export function AuditaFacilLanding() {
 
             <HeroPhoneDemo
               onRequestDemoForSegment={handleRequestDemoForSegment}
-              onDemoEvent={(ev) => setDemoEvent(ev)}
-              externalExampleTrigger={phoneExampleTrigger}
             />
           </div>
         </section>
@@ -549,6 +561,18 @@ export function AuditaFacilLanding() {
           </div>
         </section>
 
+        {/* FAIXA EDITORIAL CINÉTICA (MARQUEE) */}
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker__track">
+            {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
+              <span className="ticker__item" key={`${item}-${i}`}>
+                <span className="ticker__dot" />
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
         {/* PROBLEMA E SOLUÇÃO */}
         <section className="sec sec--tint" id="problema">
           <div className="wrap">
@@ -571,8 +595,8 @@ export function AuditaFacilLanding() {
               {PAIN_ITEMS.map((item, idx) => (
                 <motion.div
                   key={item.title}
-                  className="pain__item"
-                  initial={{ opacity: 0, y: 18 }}
+                  className="pain__item pain__item--animated"
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{
@@ -582,8 +606,20 @@ export function AuditaFacilLanding() {
                   }}
                 >
                   <h3>{item.title}</h3>
-                  <p>{item.problem}</p>
-                  <p className="pain__fix">{item.fix}</p>
+                  <p className="pain__old">{item.problem}</p>
+                  <motion.p
+                    className="pain__fix-bar"
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.14 + idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {item.fix}
+                  </motion.p>
                 </motion.div>
               ))}
             </div>
@@ -842,22 +878,60 @@ export function AuditaFacilLanding() {
               </p>
             </div>
             <div className="faq">
-              {FAQ_ITEMS.map((item) => (
-                <details key={item.q}>
-                  <summary>{item.q}</summary>
-                  <p>
-                    {item.hasDemoLink ? (
-                      <>
-                        Depende do número de lojas e do período contratado.{" "}
-                        <a href="#demo">Solicite uma demonstração</a> e receba
-                        uma proposta para a sua operação.
-                      </>
-                    ) : (
-                      item.a
-                    )}
-                  </p>
-                </details>
-              ))}
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <div className="faq-item" key={item.q}>
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    >
+                      <span>{item.q}</span>
+                      <motion.span
+                        className="faq-icon"
+                        aria-hidden="true"
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 340,
+                          damping: 24,
+                        }}
+                      >
+                        +
+                      </motion.span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          className="faq-body"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{
+                            duration: 0.28,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          <p>
+                            {item.hasDemoLink ? (
+                              <>
+                                Depende do número de lojas e do período
+                                contratado.{" "}
+                                <a href="#demo">Solicite uma demonstração</a> e
+                                receba uma proposta para a sua operação.
+                              </>
+                            ) : (
+                              item.a
+                            )}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -1298,13 +1372,11 @@ export function AuditaFacilLanding() {
         </div>
       </footer>
 
-      {/* MASCOTE 3D AUDY VIVO QUE ACOMPANHA O SCROLL E APONTA PARA CADA SEÇÃO */}
+      {/* MASCOTE 3D AUDY NARRADOR LATERAL (EXPLICA O SITE EM FORMA DE FALA NO SCROLL) */}
       <AudyGuide
         activeSection={activeSection}
-        demoEvent={demoEvent}
         chatOpen={audyOpen}
         onOpenChat={() => setAudyOpen(true)}
-        onTriggerPhoneExample={() => setPhoneExampleTrigger((n) => n + 1)}
       />
 
       {/* WHATSAPP FLUTUANTE ORIGINAL */}

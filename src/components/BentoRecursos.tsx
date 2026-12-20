@@ -1,9 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { OPS_STORE_SNAPSHOTS } from "@/data/auditafacil";
 import { SpotlightCard } from "./MotionPrimitives";
+
+function AnimatedGaugeNumber() {
+  const ref = useRef<SVGTextElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 1150);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(79.9 * eased);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView]);
+
+  return (
+    <text ref={ref} x="100" y="96" textAnchor="middle">
+      {(inView ? val : 79.9).toFixed(1).replace(".", ",")}%
+    </text>
+  );
+}
 
 type KanbanCol = "todo" | "doing" | "done";
 
@@ -300,6 +326,15 @@ export function BentoRecursos() {
                 <circle
                   cx="205"
                   cy="105"
+                  r="11"
+                  fill="none"
+                  stroke="#15803D"
+                  strokeWidth="2.5"
+                  className="geo__pin-ok-pulse"
+                />
+                <circle
+                  cx="205"
+                  cy="105"
                   r="10"
                   fill="#15803D"
                   stroke="#fff"
@@ -548,9 +583,7 @@ export function BentoRecursos() {
                   viewport={{ once: true, amount: 0.5 }}
                   transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <text x="100" y="96" textAnchor="middle">
-                  79,9%
-                </text>
+                <AnimatedGaugeNumber />
               </svg>
               <div className="gauge__bar">
                 <small>Taxa de adesão</small>
@@ -596,7 +629,20 @@ export function BentoRecursos() {
                 </span>
                 <span className="pdf__l" />
               </div>
-              <span className="pdf__lock">🔒 Somente leitura</span>
+              <motion.span
+                className="pdf__lock"
+                initial={{ opacity: 0, scale: 0.88 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 340,
+                  damping: 22,
+                  delay: 0.2,
+                }}
+              >
+                🔒 Somente leitura
+              </motion.span>
             </div>
           </SpotlightCard>
         </div>
