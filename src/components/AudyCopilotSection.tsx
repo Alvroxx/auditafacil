@@ -11,103 +11,91 @@ export function AudyCopilotSection() {
   const current = AUDY_DEMO_QA[selectedIdx];
 
   return (
-    <section
-      id="audy"
-      className="relative overflow-hidden bg-[#060A1E] py-24 text-white sm:py-32"
-    >
-      {/* Ambient AI glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-600/20 blur-[150px]"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <section id="audy" className="bg-white py-24 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Mascot + Value Props */}
+          {/* Left: Clean Corporate Copy */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-indigo-300">
-              <Sparkles className="h-3.5 w-3.5 text-pink-400" />
-              <span>Conheça o Audy</span>
+            <div className="mb-3 flex items-center gap-3">
+              <span className="h-[2px] w-7 bg-[#1530E8]" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#1530E8]">
+                Conheça o Audy
+              </span>
             </div>
 
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08]">
-              O copiloto de IA do{" "}
-              <span className="text-brand-gradient">AuditaFácil.AI</span>
+            <h2 className="text-3xl font-extrabold tracking-[-0.025em] text-[#0B1240] sm:text-5xl leading-[1.08]">
+              O copiloto de IA do AuditaFácil
             </h2>
 
-            <p className="mt-5 text-base leading-relaxed text-slate-300">
-              O Audy trabalha junto com a sua equipe: tira dúvidas na hora com
-              base na documentação oficial, ajuda a montar os checklists da sua
-              operação e, em breve, vai ler os resultados da sua rede para
-              apontar onde agir primeiro.
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+              O Audy trabalha junto com a sua equipe: tira dúvidas, ajuda a
+              montar a operação e, em breve, vai ler os resultados da sua rede
+              para apontar onde agir primeiro.
             </p>
 
-            <div className="mt-8 space-y-4">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                <p className="text-sm font-bold text-white">
-                  Tira as suas dúvidas a qualquer hora
+            <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
+              <div className="py-4">
+                <p className="text-sm font-extrabold text-[#0B1240]">
+                  Tira as suas dúvidas
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                  Responde instantaneamente com base na documentação oficial da
-                  plataforma.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-                <p className="text-sm font-bold text-white">
-                  Cria checklists sob medida para o seu segmento
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                  A partir do ramo e do perfil do seu negócio, sem precisar
-                  começar do zero.
+                <p className="mt-1 text-sm text-slate-600">
+                  Pergunte aqui mesmo, a qualquer hora. Ele responde com base na
+                  documentação oficial.
                 </p>
               </div>
-              <div className="rounded-2xl border border-indigo-500/35 bg-indigo-950/35 p-4">
+              <div className="py-4">
+                <p className="text-sm font-extrabold text-[#0B1240]">
+                  Cria checklists para a sua empresa
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  A partir do ramo e do perfil do seu negócio, sem começar do
+                  zero.
+                </p>
+              </div>
+              <div className="py-4">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-extrabold text-[#0B1240]">
                     Analisa o resultado da operação
                   </p>
-                  <span className="rounded-full bg-pink-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-300">
+                  <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1530E8]">
                     Em breve
                   </span>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                  Mostra automaticamente o que piorou, em qual loja e o que
-                  priorizar primeiro.
+                <p className="mt-1 text-sm text-slate-600">
+                  Mostra o que piorou, em qual loja e o que priorizar primeiro.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right: Interactive Audy Preview Card + Real 3D Mascot */}
+          {/* Right: Clean Light-First Interactive Audy Card */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl border border-indigo-400/25 bg-[#0B112B]/90 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-8">
+            <div className="rounded-3xl border border-slate-200 bg-[#F6F7F9] p-6 shadow-card sm:p-8">
               <div className="flex flex-col items-center gap-5 sm:flex-row">
-                <div className="animate-float-slow relative h-32 w-32 shrink-0">
-                  <div className="absolute inset-0 rounded-full bg-cyan-400/25 blur-2xl" />
+                <div className="relative h-28 w-28 shrink-0 rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
                   <Image
                     src={assetPath("/assets/audy.webp")}
                     alt="Audy — Copiloto de IA do AuditaFácil.AI"
                     fill
-                    sizes="140px"
-                    className="relative object-contain drop-shadow-[0_12px_28px_rgba(56,189,248,0.35)]"
+                    sizes="120px"
+                    className="object-contain p-1"
                   />
                 </div>
                 <div className="text-center sm:text-left">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    Audy online · Teste uma pergunta
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200/80">
+                    <Sparkles className="h-3 w-3" />
+                    Audy online · Documentação oficial
                   </span>
-                  <h3 className="mt-2.5 text-xl font-bold text-white">
-                    Simule o atendimento do Audy
+                  <h3 className="mt-2 text-lg font-extrabold text-[#0B1240]">
+                    Teste uma pergunta para o Audy
                   </h3>
-                  <p className="mt-1 text-xs text-slate-300">
-                    Clique em qualquer pergunta abaixo para ver como o copiloto
-                    apoia sua equipe no dia a dia.
+                  <p className="mt-0.5 text-xs text-slate-600">
+                    Clique em qualquer tópico abaixo para ver como o copiloto
+                    responde.
                   </p>
                 </div>
               </div>
 
-              {/* Prompt Chips */}
               <div className="mt-6 flex flex-wrap gap-2">
                 {AUDY_DEMO_QA.map((item, idx) => {
                   const active = idx === selectedIdx;
@@ -118,8 +106,8 @@ export function AudyCopilotSection() {
                       onClick={() => setSelectedIdx(idx)}
                       className={`cursor-pointer rounded-xl border px-3.5 py-2 text-left text-xs font-semibold transition-all ${
                         active
-                          ? "border-blue-400 bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.4)]"
-                          : "border-slate-700/80 bg-slate-900/70 text-slate-300 hover:border-blue-400/50 hover:text-white"
+                          ? "border-[#1530E8] bg-[#1530E8] text-white shadow-xs"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-[#1530E8]/50 hover:text-[#0B1240]"
                       }`}
                     >
                       {item.prompt}
@@ -128,28 +116,27 @@ export function AudyCopilotSection() {
                 })}
               </div>
 
-              {/* Answer Bubble */}
-              <div className="mt-5 rounded-2xl border border-slate-700/80 bg-slate-950/90 p-5">
-                <div className="mb-2 flex items-center gap-2 text-xs font-bold text-cyan-300">
+              <div className="mt-5 rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="mb-2 flex items-center gap-2 text-xs font-bold text-[#1530E8]">
                   <Bot className="h-4 w-4" />
                   <span>Audy · AuditaFácil.AI</span>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-200">
+                <p className="text-sm leading-relaxed text-slate-700">
                   {current.answer}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
-                <span className="text-xs text-slate-400">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className="text-xs font-medium text-slate-500">
                   Incluído em todas as faixas de planos
                 </span>
                 <a
                   href={AUDITAFACIL_LINKS.whatsappBase}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0B1240] transition-all hover:bg-blue-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1240] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1530E8]"
                 >
-                  <span>Falar com o time &amp; conhecer o Audy</span>
+                  <span>Falar com o time sobre o Audy</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>

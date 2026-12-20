@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#060A1E",
+  themeColor: "#0B1240",
   width: "device-width",
   initialScale: 1,
 };
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   ),
   title: "AuditaFácil.AI | Saiba como está cada loja, sem precisar estar lá",
   description:
-    "Checklists com foto e GPS, app 100% offline, alertas críticos no WhatsApp, planos de ação 5W2H e Audy, o copiloto de IA, para restaurantes, supermercados, clínicas e redes.",
+    "Checklists com foto e GPS, alertas críticos no WhatsApp e planos de ação 5W2H para restaurantes, supermercados e redes. Usuários ilimitados e app 100% offline.",
   openGraph: {
     title: "AuditaFácil.AI — O dono ausente. O olhar sempre presente.",
     description:
-      "Auditoria digital operacional com foto, geofencing, alertas críticos no WhatsApp e usuários ilimitados em todos os planos.",
+      "Auditoria digital operacional com foto, geofencing, alertas críticos no WhatsApp e histórico imutável.",
     type: "website",
     locale: "pt_BR",
     siteName: "AuditaFácil.AI",
@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={jakarta.variable} suppressHydrationWarning>
-      <body className="min-h-screen bg-[#060A1E] text-slate-50 antialiased">
+      <body className="min-h-screen bg-white text-[#0B1240] antialiased">
         {children}
       </body>
     </html>

@@ -2,79 +2,87 @@
 
 @theme inline {
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #060a1e;
-    color: #f8fafc;
+    background-color: #ffffff;
+    color: #0b1240;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #060a1e;
-    color: #f8fafc;
+    background-color: #ffffff;
+    color: #0b1240;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #3b82f6;
+    background-color: #1530e8;
     color: #ffffff;
   }
 }
 
-/* Official AuditaFácil.AI brand gradient matching the AF arc */
-.text-brand-gradient {
-  background: linear-gradient(95deg, #60a5fa 0%, #818cf8 48%, #f472b6 100%);
+/* Official AuditaFácil.AI brand colors */
+.bg-af-header {
+  background: linear-gradient(90deg, #091342 0%, #102472 58%, #1634c8 100%);
+}
+
+.text-af-ai {
+  background: linear-gradient(95deg, #60a5fa 0%, #a78bfa 55%, #f472b6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.bg-brand-gradient {
-  background: linear-gradient(100deg, #2563eb 0%, #6366f1 55%, #db2777 100%);
-}
-
-/* Subtle engineering grid background for dark SaaS sections */
-.bg-saas-grid {
+/* Subtle technical dot/grid paper for light architectural cards */
+.bg-map-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(11, 18, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 64, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
+/* Refined elevation shadows (Stripe / Ramp light enterprise style) */
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(11, 18, 64, 0.04),
+    0 8px 24px -6px rgba(11, 18, 64, 0.06);
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+.shadow-card-lg {
+  box-shadow:
+    0 2px 4px rgba(11, 18, 64, 0.04),
+    0 24px 64px -16px rgba(11, 18, 64, 0.14);
 }
 
-.animate-fade-up {
-  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #060a1e;
+  background: #f6f7f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2b58;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6;
+  background: #94a3b8;
 }
