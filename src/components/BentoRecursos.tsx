@@ -280,8 +280,8 @@ export function BentoRecursos() {
                     />
                   </pattern>
                   <linearGradient id="radarBeam" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#15803D" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#15803D" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#34D399" stopOpacity="0.34" />
+                    <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
                   </linearGradient>
                   <clipPath id="radarClip">
                     <circle cx="160" cy="150" r="100" />
@@ -303,7 +303,7 @@ export function BentoRecursos() {
                   cy="150"
                   r="98"
                   fill="none"
-                  stroke="#15803D"
+                  stroke="#34D399"
                   strokeWidth="2"
                   className="geo__ring-pulse"
                 />
@@ -329,7 +329,7 @@ export function BentoRecursos() {
                   cy="105"
                   r="11"
                   fill="none"
-                  stroke="#15803D"
+                  stroke="#34D399"
                   strokeWidth="2.5"
                   className="geo__pin-ok-pulse"
                 />
@@ -337,13 +337,13 @@ export function BentoRecursos() {
                   cx="205"
                   cy="105"
                   r="10"
-                  fill="#15803D"
-                  stroke="#fff"
+                  fill="#22C55E"
+                  stroke="#060D1E"
                   strokeWidth="3"
                 />
                 <g className="geo__label">
-                  <rect x="224" y="82" width="134" height="34" rx="10" />
-                  <text x="291" y="104" textAnchor="middle" fill="#15803D">
+                  <rect x="224" y="82" width="136" height="34" rx="10" />
+                  <text x="292" y="104" textAnchor="middle" fill="#6EE7B7">
                     Dentro do raio, 12 m
                   </text>
                 </g>
@@ -354,7 +354,7 @@ export function BentoRecursos() {
                   cy="240"
                   r="12"
                   fill="none"
-                  stroke="#C53030"
+                  stroke="#F87171"
                   strokeWidth="2.5"
                   className="geo__pin-bad-pulse"
                 />
@@ -362,13 +362,13 @@ export function BentoRecursos() {
                   cx="345"
                   cy="240"
                   r="10"
-                  fill="#C53030"
-                  stroke="#fff"
+                  fill="#EF4444"
+                  stroke="#060D1E"
                   strokeWidth="3"
                 />
                 <g className="geo__label">
-                  <rect x="190" y="192" width="190" height="34" rx="10" />
-                  <text x="285" y="214" textAnchor="middle" fill="#C53030">
+                  <rect x="188" y="192" width="194" height="34" rx="10" />
+                  <text x="285" y="214" textAnchor="middle" fill="#FCA5A5">
                     Fora do perímetro, 210 m
                   </text>
                 </g>
@@ -568,7 +568,7 @@ export function BentoRecursos() {
                 <path
                   d="M20 100a80 80 0 0 1 160 0"
                   fill="none"
-                  stroke="#E9ECF3"
+                  stroke="#162447"
                   strokeWidth="16"
                   strokeLinecap="round"
                 />

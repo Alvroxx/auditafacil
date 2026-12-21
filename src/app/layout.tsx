@@ -18,7 +18,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0A1638",
+  themeColor: "#040814",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

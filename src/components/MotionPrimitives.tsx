@@ -125,7 +125,7 @@ export function SpotlightCard({
   const rotateX = useSpring(tiltX, { stiffness: 220, damping: 24 });
   const rotateY = useSpring(tiltY, { stiffness: 220, damping: 24 });
 
-  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(21, 48, 232, 0.075), transparent 72%)`;
+  const background = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(59, 113, 240, 0.14), transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();

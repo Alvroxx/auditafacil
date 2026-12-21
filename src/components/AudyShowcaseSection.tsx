@@ -50,7 +50,7 @@ export function AudyShowcaseSection({
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Mostrador circular de precisão em tons de azul */}
+          {/* Mostrador circular de precisão em tons de azul sobre obsidian */}
           <svg
             className="audy__dial"
             viewBox="0 0 400 400"
@@ -61,7 +61,7 @@ export function AudyShowcaseSection({
               cy="200"
               r="194"
               fill="none"
-              stroke="#C9D8F7"
+              stroke="rgba(126,168,255,0.24)"
               strokeWidth="1"
               strokeDasharray="3 9"
             />
@@ -70,23 +70,23 @@ export function AudyShowcaseSection({
               cy="200"
               r="176"
               fill="none"
-              stroke="#DCE6FA"
+              stroke="rgba(126,168,255,0.12)"
               strokeWidth="1"
             />
             <path
               d="M200 6 A194 194 0 0 1 394 200"
               fill="none"
-              stroke="#2C5BE0"
+              stroke="#3B71F0"
               strokeWidth="2"
               strokeLinecap="round"
             />
             <path
               d="M200 394 A194 194 0 0 1 6 200"
               fill="none"
-              stroke="#12296B"
+              stroke="#7EA8FF"
               strokeWidth="1.5"
               strokeLinecap="round"
-              opacity="0.45"
+              opacity="0.55"
             />
           </svg>
 
