@@ -720,11 +720,11 @@ export function HeroPhoneDemo({
           className="demo-pill"
           type="button"
           id="btnExample"
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.97 }}
           onClick={handleFillExample}
         >
-          ⚡ Preencher um exemplo
+          Preencher um exemplo
         </motion.button>
         <button
           className="link-btn"

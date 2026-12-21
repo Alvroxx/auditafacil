@@ -47,7 +47,6 @@ export function AudyWidget({ open, onOpenChange }: AudyWidgetProps) {
 
   const messagesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) {
@@ -66,7 +65,6 @@ export function AudyWidget({ open, onOpenChange }: AudyWidgetProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onOpenChange(false);
-        launcherRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -104,57 +102,36 @@ export function AudyWidget({ open, onOpenChange }: AudyWidgetProps) {
   const overLimit = input.length > MAX_LEN;
 
   return (
-    <>
-      <motion.button
-        ref={launcherRef}
-        type="button"
-        className="assistant-launcher"
-        hidden={open}
-        aria-expanded={open}
-        aria-controls="assistantPanel"
-        whileHover={{ scale: 1.04, y: -2 }}
-        whileTap={{ scale: 0.96 }}
-        onClick={() => onOpenChange(true)}
-      >
-        <span className="assistant-launcher__spark" aria-hidden="true">
-          ✦
-        </span>
-        <span>Fale com o Audy</span>
-      </motion.button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.section
-            id="assistantPanel"
-            className="assistant-panel"
-            role="dialog"
-            aria-labelledby="assistantTitle"
-            initial={{ opacity: 0, y: 20, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 360, damping: 28 }}
-          >
-            <header className="assistant-panel__header">
-              <div>
-                <div className="assistant-panel__title" id="assistantTitle">
-                  Audy, o copiloto do AuditaFácil.AI
-                </div>
-                <div className="assistant-panel__subtitle">
-                  Respostas com base na documentação oficial
-                </div>
+    <AnimatePresence>
+      {open && (
+        <motion.section
+          id="assistantPanel"
+          className="assistant-panel"
+          role="dialog"
+          aria-labelledby="assistantTitle"
+          initial={{ opacity: 0, y: 20, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.95 }}
+          transition={{ type: "spring", stiffness: 360, damping: 28 }}
+        >
+          <header className="assistant-panel__header">
+            <div>
+              <div className="assistant-panel__title" id="assistantTitle">
+                Audy, o copiloto do AuditaFácil.AI
               </div>
-              <button
-                type="button"
-                className="assistant-panel__close"
-                aria-label="Fechar assistente"
-                onClick={() => {
-                  onOpenChange(false);
-                  launcherRef.current?.focus();
-                }}
-              >
-                ×
-              </button>
-            </header>
+              <div className="assistant-panel__subtitle">
+                Respostas com base na documentação oficial
+              </div>
+            </div>
+            <button
+              type="button"
+              className="assistant-panel__close"
+              aria-label="Fechar assistente"
+              onClick={() => onOpenChange(false)}
+            >
+              ×
+            </button>
+          </header>
 
             <div
               className="assistant-messages"
@@ -330,8 +307,7 @@ export function AudyWidget({ open, onOpenChange }: AudyWidgetProps) {
               </div>
             </form>
           </motion.section>
-        )}
-      </AnimatePresence>
-    </>
+      )}
+    </AnimatePresence>
   );
 }

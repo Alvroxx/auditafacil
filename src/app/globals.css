@@ -4,15 +4,10 @@
    Estilo Linear / Apple Pro · Contraste AA/AAA · 60fps
    ========================================================= */
 
-/* ===== ASSISTENTE DE IA (Dark Obsidian Glass) ===== */
-.assistant-launcher { position: fixed; right: 24px; bottom: 96px; z-index: 1000; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: #0E1B3D; color: #F4F7FF; border: 1px solid rgba(125,168,255,.28); font-weight: 600; font-size: .9375rem; box-shadow: 0 18px 40px -14px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.08) inset; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
-.assistant-launcher:hover { background: #15295C; border-color: rgba(125,168,255,.5); transform: translateY(-2px); }
-.assistant-launcher:focus-visible, .assistant-panel button:focus-visible, .assistant-panel a:focus-visible, .assistant-panel textarea:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
-.assistant-launcher__spark { color: var(--sky); font-size: 1.05rem; line-height: 1; }
-.assistant-launcher[hidden] { display: none; }
-
-.assistant-panel { position: fixed; right: 24px; bottom: 96px; z-index: 1001; width: 380px; max-height: min(620px, calc(100vh - 120px)); display: flex; flex-direction: column; background: #091228; border: 1px solid rgba(125,168,255,.22); border-radius: var(--r-box); box-shadow: 0 32px 70px -20px rgba(0,0,0,.85); overflow: hidden; color: var(--ink); }
+/* ===== ASSISTENTE DE IA (Aberto ao clicar no próprio Audy 3D — sem botão duplicado!) ===== */
+.assistant-panel { position: fixed; left: 20px; bottom: 20px; z-index: 1001; width: 380px; max-height: min(600px, calc(100vh - 96px)); display: flex; flex-direction: column; background: #091228; border: 1px solid rgba(125,168,255,.22); border-radius: var(--r-box); box-shadow: 0 32px 70px -20px rgba(0,0,0,.85); overflow: hidden; color: var(--ink); }
 .assistant-panel[hidden] { display: none; }
+.assistant-panel button:focus-visible, .assistant-panel a:focus-visible, .assistant-panel textarea:focus-visible { outline: 2.5px solid var(--sky); outline-offset: 2px; }
 .assistant-panel__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: linear-gradient(90deg, #060D20 0%, #102459 100%); color: #fff; border-bottom: 1px solid rgba(125,168,255,.16); }
 .assistant-panel__title { font-size: 1rem; font-weight: 700; }
 .assistant-panel__subtitle { font-size: .75rem; color: #9BB6EE; }
@@ -59,9 +54,6 @@
 .assistant-form__meta { display: flex; justify-content: space-between; font-size: .6875rem; color: #7C90BC; }
 .assistant-form__meta .is-over { color: #F87171; font-weight: 600; }
 
-@media (max-width: 900px) {
-  .assistant-launcher { display: none; }
-}
 @media (max-width: 560px) {
   .assistant-panel { inset: 0; width: 100%; max-height: none; border-radius: 0; border: none; }
 }
@@ -132,19 +124,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .skip:focus{left:1rem;top:1rem;z-index:100;background:#fff;color:#040814;padding:.6rem 1rem;border-radius:var(--r-ctl)}
 .num,output,.calc__out b{font-variant-numeric:tabular-nums}
 
-/* ---------- Botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:3rem;padding:.75rem 1.45rem;border-radius:var(--r-ctl);border:1.5px solid transparent;font:650 .97rem/1.2 var(--body);letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
-.btn--sm{min-height:2.6rem;padding:.45rem 1.05rem;font-size:.94rem}
-.btn--lg{min-height:3.4rem;padding:.85rem 1.85rem;font-size:1.05rem}
-.btn--white{background:#F5F8FF;color:#07112E;box-shadow:0 6px 20px -8px rgba(0,0,0,.6)}
+/* ---------- Botões (Acabamento Acetina Linear/Apple Pro — sem brilho exagerado) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.95rem;padding:.72rem 1.4rem;border-radius:var(--r-ctl);border:1px solid transparent;font:600 .95rem/1.2 var(--body);letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
+.btn--sm{min-height:2.55rem;padding:.45rem 1.05rem;font-size:.9rem}
+.btn--lg{min-height:3.3rem;padding:.82rem 1.75rem;font-size:1.02rem}
+.btn--white{background:#EEF3FF;color:#071026;border-color:rgba(255,255,255,.85);box-shadow:0 4px 14px -8px rgba(0,0,0,.55)}
 .btn--white:hover{background:#FFFFFF;color:#040814}
-.btn--blue,.btn--primary{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 12px 28px -12px rgba(30,66,245,.75);position:relative;overflow:hidden}
-.btn--blue:hover,.btn--primary:hover{background:var(--blue-deep);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 16px 34px -10px rgba(30,66,245,.85)}
-.btn--blue::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.2) 50%,transparent 75%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none}
+.btn--blue,.btn--primary{background:linear-gradient(180deg,#2D5CF2 0%,#1E45CE 100%);color:#FFFFFF;border-color:rgba(147,180,255,.35);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 20px -10px rgba(0,0,0,.78);position:relative;overflow:hidden}
+.btn--blue:hover,.btn--primary:hover{background:linear-gradient(180deg,#3967FA 0%,#234CD9 100%);border-color:rgba(168,196,255,.5);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 12px 24px -10px rgba(0,0,0,.85)}
+.btn--blue::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.15) 50%,transparent 75%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none}
 .btn--blue:hover::after{transform:translateX(130%)}
-.btn--line{border-color:rgba(126,168,255,.35);color:#DCE7FF;background:rgba(17,38,97,.28)}
-.btn--line:hover{background:rgba(30,66,245,.25);border-color:var(--sky);color:#fff}
-.link-btn{background:none;border:0;padding:.5rem .25rem;color:var(--muted);font:600 .93rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.btn--line{border-color:rgba(130,165,240,.26);color:#D6E2FC;background:rgba(14,25,54,.65)}
+.btn--line:hover{background:rgba(24,42,92,.85);border-color:rgba(147,180,255,.48);color:#fff}
+.link-btn{background:none;border:0;padding:.5rem .25rem;color:var(--muted);font:500 .9rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .link-btn:hover{color:#fff}
 
 /* ---------- Barra de progresso no topo (Azul Safira → Azul Céu) ---------- */
@@ -203,9 +195,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .demo-head .chips{justify-content:center}
 .demo-head__t{font:600 .9rem var(--display);letter-spacing:-.01em;margin-bottom:.6rem;color:#D8E4FC}
 .chips{display:flex;flex-wrap:wrap;gap:.38rem}
-.chip{min-height:2.2rem;padding:.25rem .78rem;border:1px solid rgba(126,168,255,.24);border-radius:var(--r-pill);background:rgba(11,20,44,.85);color:#C4D4F6;font:600 .82rem var(--body);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
-.chip:hover{border-color:var(--sky);color:#fff}
-.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 22px -8px rgba(30,66,245,.85)}
+.chip{min-height:2.15rem;padding:.24rem .78rem;border:1px solid rgba(130,165,240,.22);border-radius:var(--r-pill);background:rgba(12,22,48,.75);color:#A9BBE2;font:600 .81rem var(--body);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.chip:hover{border-color:rgba(147,180,255,.45);color:#fff}
+.chip[aria-pressed="true"]{background:#EEF3FF;border-color:#EEF3FF;color:#071026}
 
 .phone-stage{position:relative;display:grid;place-items:center;perspective:1150px;padding:.35rem 0}
 .phone-pedestal{position:absolute;bottom:-14px;width:248px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(30,66,245,.32) 0%,transparent 72%);filter:blur(12px);pointer-events:none}
@@ -240,8 +232,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .screen{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:.45rem;padding:.65rem .65rem .5rem;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .demo-tools{display:flex;align-items:center;gap:.75rem;justify-content:center;margin-top:.85rem;color:var(--muted)}
-.demo-pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(21,44,107,.45);color:#DCE7FF;border:1px solid rgba(126,168,255,.32);border-radius:var(--r-pill);padding:.42rem .95rem;font:650 .82rem var(--body);cursor:pointer;min-height:36px;transition:background-color .15s,border-color .15s,color .15s}
-.demo-pill:hover{background:rgba(30,66,245,.32);border-color:var(--sky);color:#fff}
+.demo-pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(14,25,54,.8);color:#D6E2FC;border:1px solid rgba(130,165,240,.26);border-radius:var(--r-pill);padding:.4rem .95rem;font:600 .81rem var(--body);cursor:pointer;min-height:36px;transition:background-color .15s,border-color .15s,color .15s}
+.demo-pill:hover{background:rgba(26,45,96,.85);border-color:rgba(147,180,255,.48);color:#fff}
 
 .s-title{font:700 .86rem/1.25 var(--display);color:#0B1240;outline:none}
 .s-sub{font-size:.68rem;color:#4A5385}
@@ -693,11 +685,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .foot__wisz img{width:64px;height:auto}
 @media (max-width:760px){.foot__grid{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- WhatsApp flutuante ---------- */
-.wa-float{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:.55rem;min-height:3.25rem;padding:.58rem 1.1rem .58rem .9rem;border-radius:var(--r-pill);background:#25D366;color:#053B1D;font:700 .98rem var(--body);text-decoration:none;box-shadow:0 12px 32px -8px rgba(0,0,0,.75)}
-.wa-float:hover{background:#1FBE5C}
-.wa-float svg{width:23px;height:23px;fill:currentColor;flex:none}
-@media (max-width:560px){.wa-float{padding:0;width:3.4rem;justify-content:center}.wa-float span{display:none}}
+/* ---------- WhatsApp flutuante discreto (Obsidian Glass — zero verde neon gritante) ---------- */
+.wa-float{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:grid;place-items:center;width:3rem;height:3rem;padding:0;border-radius:50%;background:rgba(11,20,44,.92);backdrop-filter:blur(12px);border:1px solid rgba(52,211,153,.35);color:#34D399;text-decoration:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06) inset;transition:transform .16s,background-color .16s,border-color .16s,color .16s}
+.wa-float:hover{transform:translateY(-2px);background:#12254E;border-color:rgba(52,211,153,.65);color:#6EE7B7}
+.wa-float svg{width:21px;height:21px;fill:currentColor;flex:none}
+.wa-float span{display:none}
 
 /* ---------- Mascote Audy Narrador Lateral (Dark Obsidian Glass) ---------- */
 .audy-narrator{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;pointer-events:none}
