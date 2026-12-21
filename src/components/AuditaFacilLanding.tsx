@@ -480,7 +480,6 @@ export function AuditaFacilLanding() {
       <main id="conteudo">
         {/* ABERTURA: título de resultado + simulação no iPhone 14 Pro vivo */}
         <section className="hero" id="topo">
-          <div className="hero__blueprint" aria-hidden="true" />
           <div className="wrap hero__grid">
             <div className="hero__copy">
               <p className="kicker">O dono ausente. O olhar sempre presente.</p>
@@ -951,9 +950,8 @@ export function AuditaFacilLanding() {
           </div>
         </section>
 
-        {/* FECHAMENTO: SAFIRA ARQUITETÔNICO PROFUNDO + GRID BLUEPRINT (ZERO BLOBS ROSA) */}
+        {/* FECHAMENTO: SAFIRA PROFUNDO LISO */}
         <section className="final" id="demo" ref={demoSectionRef}>
-          <div className="final__blueprint" aria-hidden="true" />
 
           <div className="wrap final__grid">
             <motion.div

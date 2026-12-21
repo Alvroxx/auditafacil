@@ -66,11 +66,11 @@
   --obsidian:#070D1F;    /* 2. Superfície principal escura */
   --midnight:#0B142C;    /* 3. Seções alternadas e cards elevados */
   --surface:#0F1B3B;     /* 4. Cartões e painéis de contraste */
-  --sapphire:#152C6B;    /* 5. Azul-safira corporativo */
-  --blue:#1E42F5;        /* 6. Azul assinatura AuditaFácil luminoso */
-  --blue-deep:#1534D6;   /*    Hover do azul assinatura */
-  --cerulean:#3B71F0;    /*    Cerúleo para barras e detalhes */
-  --sky:#7EA8FF;         /* 7. Azul céu de alto contraste para labels mono */
+  --sapphire:#0F295C;    /* 5. Azul-safira corporativo */
+  --blue:#0E63F4;        /* 6. Azul Pro Azure limpo (zero tom roxo) */
+  --blue-deep:#0A4FD1;   /*    Hover do azul principal */
+  --cerulean:#267BFF;    /*    Azul luminoso para detalhes */
+  --sky:#6CB2FF;         /* 7. Azul céu limpo para labels mono */
   --navy:#060D21;
 
   /* Semânticas adaptadas ao escuro */
@@ -130,8 +130,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn--lg{min-height:3.3rem;padding:.82rem 1.75rem;font-size:1.02rem}
 .btn--white{background:#EEF3FF;color:#071026;border-color:rgba(255,255,255,.85);box-shadow:0 4px 14px -8px rgba(0,0,0,.55)}
 .btn--white:hover{background:#FFFFFF;color:#040814}
-.btn--blue,.btn--primary{background:linear-gradient(180deg,#2D5CF2 0%,#1E45CE 100%);color:#FFFFFF;border-color:rgba(147,180,255,.35);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 20px -10px rgba(0,0,0,.78);position:relative;overflow:hidden}
-.btn--blue:hover,.btn--primary:hover{background:linear-gradient(180deg,#3967FA 0%,#234CD9 100%);border-color:rgba(168,196,255,.5);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 12px 24px -10px rgba(0,0,0,.85)}
+.btn--blue,.btn--primary{background:linear-gradient(180deg,#1F78FF 0%,#0B57E2 100%);color:#FFFFFF;border-color:rgba(120,185,255,.45);box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 10px 24px -10px rgba(8,40,120,.75);position:relative;overflow:hidden}
+.btn--blue:hover,.btn--primary:hover{background:linear-gradient(180deg,#3387FF 0%,#1263F0 100%);border-color:rgba(155,208,255,.65);box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 14px 28px -10px rgba(14,99,244,.55)}
 .btn--blue::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.15) 50%,transparent 75%);transform:translateX(-130%);transition:transform .6s ease;pointer-events:none}
 .btn--blue:hover::after{transform:translateX(130%)}
 .btn--line{border-color:rgba(130,165,240,.26);color:#D6E2FC;background:rgba(14,25,54,.65)}
@@ -140,7 +140,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .link-btn:hover{color:#fff}
 
 /* ---------- Barra de progresso no topo (Azul Safira → Azul Céu) ---------- */
-.scroll-ribbon{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;transform-origin:0% 50%;background:linear-gradient(90deg,#1E42F5 0%,#4E80FF 65%,#9CC0FF 100%);pointer-events:none}
+.scroll-ribbon{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;transform-origin:0% 50%;background:linear-gradient(90deg,#0B57E2 0%,#267BFF 60%,#7DC0FF 100%);pointer-events:none}
 
 /* ---------- Navbar Obsidian Translúcida ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(4,8,20,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;border-bottom:1px solid rgba(126,168,255,.14)}
@@ -171,9 +171,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:600px){.nav__cta-long{display:none}.nav__cta-short{display:inline}.nav__cta{padding-inline:.85rem}}
 @media (max-width:400px){.logo{font-size:1rem}.logo img{width:30px;height:30px}.nav__in{gap:.6rem}.nav .logo span{display:none}}
 
-/* ---------- Hero Obsidian + Profundidade Safira Arquitetônica ---------- */
-.hero{position:relative;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse 75% 65% at 72% 35%,rgba(24,59,168,.28) 0%,rgba(8,18,48,.55) 48%,#040814 100%);border-bottom:1px solid var(--line)}
-.hero__blueprint{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(126,168,255,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(126,168,255,.055) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 80% at 55% 35%,#000 15%,transparent 88%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 55% 35%,#000 15%,transparent 88%)}
+/* ---------- Hero Obsidian Suave (Iluminação de Estúdio — ZERO quadriculado) ---------- */
+.hero{position:relative;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse 68% 72% at 74% 38%,rgba(14,99,244,.19) 0%,rgba(9,25,64,.42) 44%,#040814 100%);border-bottom:1px solid var(--line)}
 .hero__grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26.5rem);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(2.4rem,4.8vw,3.7rem)}
 .kinetic-h1{font-weight:700;font-size:clamp(2.25rem,3.85vw,3.4rem);line-height:1.05;letter-spacing:-.038em;margin-bottom:1.35rem;color:#FFFFFF}
 .kinetic-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
@@ -307,8 +306,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sec{padding-block:clamp(4.4rem,8.5vw,6.8rem);background:var(--void)}
 .sec--tint{background:var(--obsidian);border-block:1px solid var(--line)}
 .sec--ice{background:linear-gradient(180deg,#070E22 0%,#0A1533 100%);border-block:1px solid var(--line)}
-.sec--midnight{position:relative;overflow:hidden;background:linear-gradient(180deg,#050B1C 0%,#0B1940 100%);border-block:1px solid rgba(126,168,255,.16);color:#fff}
-.sec--midnight::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(126,168,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(126,168,255,.05) 1px,transparent 1px);background-size:64px 64px}
+.sec--midnight{position:relative;overflow:hidden;background:linear-gradient(180deg,#050B1C 0%,#091636 100%);border-block:1px solid rgba(126,168,255,.16);color:#fff}
 .sec--midnight>.wrap{position:relative;z-index:2}
 
 .sec__eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:.75rem}
@@ -631,9 +629,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .faq-body a{color:var(--sky);font-weight:600}
 @media (max-width:860px){.faq-wrap{grid-template-columns:minmax(0,1fr)}.faq-wrap__head{position:static}}
 
-/* ---------- Fechamento / Demo (Safira Profundo + Formulário Obsidian Elevado) ---------- */
-.final{position:relative;overflow:hidden;color:#fff;padding-block:clamp(4.4rem,9vw,6.8rem);background:linear-gradient(135deg,#07112E 0%,#0E2363 54%,#163694 100%);border-top:1px solid rgba(126,168,255,.2)}
-.final__blueprint{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(147,180,255,.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(147,180,255,.065) 1px,transparent 1px);background-size:64px 64px}
+/* ---------- Fechamento / Demo (Safira Profundo Liso + Formulário Obsidian Elevado) ---------- */
+.final{position:relative;overflow:hidden;color:#fff;padding-block:clamp(4.4rem,9vw,6.8rem);background:radial-gradient(ellipse 80% 90% at 22% 40%,rgba(14,99,244,.32) 0%,transparent 65%),linear-gradient(135deg,#06102B 0%,#0B2057 55%,#0F2E7A 100%);border-top:1px solid rgba(126,168,255,.2)}
 .final__grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
 .final h2{font-weight:700;font-size:clamp(2.15rem,4vw,3.2rem);line-height:1.05;letter-spacing:var(--track-tight);max-width:14em;color:#fff}
 .final__copy>p{color:#C5D6FA;font-size:1.08rem;margin:1rem 0 2rem;max-width:30rem}
